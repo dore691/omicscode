@@ -1,0 +1,526 @@
+
+/* Couleurs principales d'OMICScode */
+:root {
+    --bleu: #123b59;
+    --turquoise: #00a6b2;
+    --fond: #ffffff;
+    --gris: #f4f8fb;
+    --texte: #243746;
+}
+
+/* Réglages généraux */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--fond);
+    color: var(--texte);
+    line-height: 1.7;
+}
+
+/* Menu de navigation */
+header {
+    background-color: white;
+    border-bottom: 1px solid #e5edf2;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+nav h2 {
+    color: var(--bleu);
+    margin: 0;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+nav a {
+    color: var(--bleu);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--turquoise);
+}
+
+/* Sections du site */
+section {
+    padding: 75px 8%;
+    scroll-margin-top: 110px;
+}
+
+section h2 {
+    color: var(--bleu);
+}
+
+section p {
+    max-width: 750px;
+}
+
+/* Page d'accueil */
+#accueil {
+    min-height: 450px;
+    background: linear-gradient(135deg, #f0fbfc, #ffffff);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#accueil h1 {
+    color: var(--bleu);
+    font-size: clamp(32px, 5vw, 54px);
+    margin-bottom: 5px;
+}
+
+#accueil h2 {
+    color: var(--turquoise);
+}
+
+#accueil a {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--bleu);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+#accueil a:hover {
+    background: var(--turquoise);
+}
+
+/* Sections alternées */
+#apropos,
+#accompagnement,
+#contact {
+    background-color: var(--gris);
+}
+
+/* Pied de page */
+footer {
+    text-align: center;
+    background: var(--bleu);
+    color: white;
+    padding: 20px;
+}
+
+/* Adaptation aux téléphones */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+}
+/* Logo OMICScode */
+.logo {
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 130px;
+    height: auto;
+    display: block;
+}
+
+/* Présentation des trois volets */
+#services {
+    text-align: center;
+    background: #ffffff;
+}
+
+#services > p {
+    margin: 0 auto 35px;
+}
+
+.cartes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.carte {
+    background: #ffffff;
+    border: 1px solid #e3edf2;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: left;
+    box-shadow: 0 5px 20px rgba(18, 59, 89, 0.07);
+    transition: transform 0.2s ease;
+}
+
+.carte:hover {
+    transform: translateY(-5px);
+}
+
+.carte .icone {
+    font-size: 35px;
+}
+
+.carte h3 {
+    color: var(--bleu);
+}
+
+.carte a {
+    color: var(--turquoise);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Affichage sur téléphone */
+@media (max-width: 768px) {
+    .cartes {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Section fondatrice */
+
+.apropos-contenu {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.surtitre {
+    color: var(--turquoise);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.apropos-texte h3 {
+    color: var(--turquoise);
+    font-size: 24px;
+}
+
+.apropos-texte p {
+    margin-bottom: 18px;
+}
+
+.citation {
+    font-weight: bold;
+    color: var(--bleu);
+    font-style: italic;
+    font-size: 20px;
+}
+
+.apropos-visuel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.visuel-science {
+    background: linear-gradient(135deg, #dff6f8, #edf3ff);
+    width: 100%;
+    min-height: 320px;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 55px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .apropos-contenu {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .visuel-science {
+        min-height: 200px;
+    }
+}
+
+/* Catalogue des formations */
+
+.formations-intro {
+    max-width: 750px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.formations-intro p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.formations-grille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.formation-carte {
+    border: 1px solid #e1eaf0;
+    border-radius: 16px;
+    padding: 28px;
+    background: white;
+    box-shadow: 0 5px 18px rgba(18, 59, 89, 0.06);
+    transition: transform 0.2s ease;
+}
+
+.formation-carte:hover {
+    transform: translateY(-5px);
+}
+
+.formation-icone {
+    font-size: 35px;
+}
+
+.formation-carte h3 {
+    color: var(--bleu);
+    margin-bottom: 10px;
+}
+
+.formation-carte p {
+    font-size: 15px;
+}
+
+.formation-statut {
+    display: inline-block;
+    background: #e9f7f8;
+    color: #087580;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* Tablettes */
+@media (max-width: 950px) {
+    .formations-grille {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Téléphones */
+@media (max-width: 600px) {
+    .formations-grille {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Section Accompagnement */
+
+.accompagnement-intro {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.accompagnement-intro p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.accompagnement-grille {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.accompagnement-carte {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e1eaf0;
+    box-shadow: 0 5px 18px rgba(18, 59, 89, 0.06);
+}
+
+.accompagnement-icone {
+    font-size: 35px;
+}
+
+.accompagnement-carte h3 {
+    color: var(--bleu);
+}
+
+.accompagnement-action {
+    max-width: 800px;
+    margin: 50px auto 0;
+    text-align: center;
+}
+
+.accompagnement-action h3 {
+    color: var(--bleu);
+}
+
+.accompagnement-action p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.bouton-contact {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 28px;
+    border-radius: 8px;
+    background: var(--bleu);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.bouton-contact:hover {
+    background: var(--turquoise);
+}
+
+@media (max-width: 768px) {
+    .accompagnement-grille {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Bibliothèque de ressources */
+
+.ressources-intro {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.ressources-intro p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ressources-grille {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.ressource-carte {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e1eaf0;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(18, 59, 89, 0.06);
+}
+
+.ressource-icone {
+    font-size: 35px;
+}
+
+.ressource-carte h3 {
+    color: var(--bleu);
+}
+
+.ressource-statut {
+    display: inline-block;
+    background: #e9f7f8;
+    color: #087580;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+    .ressources-grille {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Formulaire de contact */
+
+.contact-contenu {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+#contact-form label {
+    font-weight: bold;
+    color: var(--bleu);
+}
+
+#contact-form input,
+#contact-form select,
+#contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd9e2;
+    border-radius: 8px;
+    font: inherit;
+    background: white;
+}
+
+#contact-form input:focus,
+#contact-form select:focus,
+#contact-form textarea:focus {
+    outline: 2px solid var(--turquoise);
+    outline-offset: 2px;
+}
+
+#contact-form button {
+    background: var(--bleu);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#contact-form button:hover {
+    background: var(--turquoise);
+}
