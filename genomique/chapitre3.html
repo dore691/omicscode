@@ -1,0 +1,2812 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chapitre 3 - FASTA et FASTQ | OMICScode</title>
+
+    <link rel="stylesheet" href="cours.css">
+    <script src="cours.js" defer></script>
+
+</head>
+
+<body>
+
+<header class="cours-header">
+
+    <nav class="cours-nav">
+
+        <a href="../index.html" class="cours-logo">
+            <img src="../images/logo.png" alt="Logo OMICScode">
+        </a>
+
+        <a href="formation.html" class="retour">
+            ← Programme de la formation
+        </a>
+
+    </nav>
+
+</header>
+
+<main class="contenu-cours">
+
+    <span class="surtitre">
+        GÉNOMIQUE &amp; NGS — CHAPITRE 03
+    </span>
+
+    <h1>Les formats de fichiers en génomique et en bioinformatique</h1>
+
+    <p>
+        Après avoir découvert les technologies de
+        séquençage, nous allons étudier la manière
+        dont les séquences biologiques sont stockées
+        et représentées dans des fichiers informatiques.
+    </p>
+
+    <p>
+        Les formats FASTA et FASTQ constituent deux
+        formats fondamentaux en bioinformatique.
+        Leur compréhension est indispensable avant
+        d'entreprendre une analyse de données
+        génomiques.
+    </p>
+
+    <div class="objectifs">
+
+        <h3>Objectifs pédagogiques</h3>
+
+        <ul>
+            <li>Comprendre la structure d'un fichier FASTA.</li>
+            <li>Comprendre la structure d'un fichier FASTQ.</li>
+            <li>Interpréter les identifiants de séquençage.</li>
+            <li>Comprendre les codes nucléotidiques IUPAC.</li>
+            <li>Identifier les erreurs de format.</li>
+            <li>Manipuler des fichiers biologiques sous Linux.</li>
+            <li>Calculer les premières statistiques descriptives.</li>
+        </ul>
+
+    </div>
+
+    <h2>1. Pourquoi utiliser des formats standardisés ?</h2>
+
+    <p>
+        Un projet de séquençage peut produire plusieurs
+        millions de séquences. Il est donc nécessaire
+        de stocker ces informations dans des formats
+        structurés, compréhensibles par les logiciels
+        bioinformatiques.
+    </p>
+
+    <p>
+        Un format standardisé facilite le stockage,
+        le partage, la manipulation et l'analyse
+        reproductible des données biologiques.
+    </p>
+
+    <p>
+        Chaque format répond à des besoins particuliers.
+        Certains permettent de conserver uniquement
+        les séquences, tandis que d'autres contiennent
+        également des informations sur leur qualité
+        ou leur alignement.
+    </p>
+
+    <h2>2. Le format FASTA</h2>
+
+    <p>
+        FASTA est un format textuel permettant de
+        représenter des séquences nucléotidiques
+        ou protéiques.
+    </p>
+
+    <h3>2.1. Structure d'une séquence FASTA</h3>
+
+    <pre><code>&gt;sequence_01
+ATGCGTACGTAA</code></pre>
+
+    <p>
+        Une entrée FASTA contient une ligne
+        d'en-tête commençant par le caractère
+        supérieur (&gt;), suivie d'une ou plusieurs
+        lignes contenant la séquence biologique.
+    </p>
+
+    <figure>
+
+        <svg viewBox="0 0 700 230"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Structure d'une entrée FASTA">
+
+            <rect width="700" height="230"
+                  rx="15" fill="#f4f8fb"/>
+
+            <rect x="25" y="35" width="300"
+                  height="155" rx="12" fill="#152b3c"/>
+
+            <text x="45" y="85"
+                  fill="#a4f3ef"
+                  font-family="monospace"
+                  font-size="21">
+                &gt;sequence_01
+            </text>
+
+            <text x="45" y="145"
+                  fill="#ffffff"
+                  font-family="monospace"
+                  font-size="21">
+                ATGCGTACGTAA
+            </text>
+
+            <g stroke="#007f89" stroke-width="2">
+
+                <line x1="280" y1="78" x2="380" y2="78"/>
+                <line x1="280" y1="138" x2="380" y2="138"/>
+
+            </g>
+
+            <g fill="#123b59" font-size="18">
+
+                <text x="395" y="75">En-tête</text>
+                <text x="395" y="98">Identifiant et description</text>
+
+                <text x="395" y="135">Séquence biologique</text>
+                <text x="395" y="158">Succession de nucléotides</text>
+
+            </g>
+
+        </svg>
+
+        <figcaption>
+            Figure 12 — Organisation d'une entrée FASTA.
+        </figcaption>
+
+    </figure>
+
+    <h3>2.2. L'en-tête FASTA</h3>
+
+    <p>
+        L'en-tête permet d'identifier une séquence.
+        Il peut contenir un identifiant unique,
+        le nom d'un organisme, un numéro d'accession
+        ou une description biologique.
+    </p>
+
+    <pre><code>&gt;sequence_01 Escherichia coli fragment ADN
+ATGCGTACGTAA</code></pre>
+
+    <p>
+        La manière dont les informations sont
+        organisées dans l'en-tête dépend de leur
+        source et du logiciel utilisé.
+    </p>
+
+    <div class="a-retenir">
+
+        <strong>Bonne pratique bioinformatique</strong>
+
+        <p>
+            Utilisez des identifiants uniques et
+            cohérents. Certains logiciels considèrent
+            uniquement le premier élément de
+            l'en-tête, avant le premier espace,
+            comme identifiant de la séquence.
+        </p>
+
+    </div>
+
+    <h3>2.3. Une séquence sur plusieurs lignes</h3>
+
+    <p>
+        Une séquence FASTA peut être répartie
+        sur plusieurs lignes.
+    </p>
+
+    <pre><code>&gt;sequence_01
+ATGCGT
+ACGTAA</code></pre>
+
+    <p>
+        Cette représentation est biologiquement
+        équivalente à :
+    </p>
+
+    <pre><code>&gt;sequence_01
+ATGCGTACGTAA</code></pre>
+
+    <p>
+        Les retours à la ligne ne correspondent
+        pas à des interruptions de la séquence.
+    </p>
+
+    <h3>2.4. Les fichiers multi-FASTA</h3>
+
+    <p>
+        Un fichier FASTA peut contenir plusieurs
+        séquences. On parle alors de fichier
+        multi-FASTA.
+    </p>
+
+    <pre><code>&gt;sequence_01
+ATGCGTACGTAA
+&gt;sequence_02
+GCGCTATCGATC
+&gt;sequence_03
+ATATGCGCNNAT</code></pre>
+
+    <p>
+        Chaque nouvelle ligne commençant par
+        le caractère &gt; indique le début
+        d'une nouvelle entrée.
+    </p>
+
+    <h3>2.5. Applications du format FASTA</h3>
+
+    <div class="tableau-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Type de données</th>
+                    <th>Application bioinformatique</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Génomes de référence</td>
+                    <td>Alignement et comparaison génomique.</td>
+                </tr>
+
+                <tr>
+                    <td>Contigs et scaffolds</td>
+                    <td>Assemblage de génomes.</td>
+                </tr>
+
+                <tr>
+                    <td>Séquences protéiques</td>
+                    <td>Annotation fonctionnelle et recherche de similarité.</td>
+                </tr>
+
+                <tr>
+                    <td>Séquences de gènes</td>
+                    <td>Phylogénie et génomique comparative.</td>
+                </tr>
+
+                <tr>
+                    <td>ASV et OTU</td>
+                    <td>Assignation taxonomique et étude des communautés microbiennes.</td>
+                </tr>
+
+                <tr>
+                    <td>Transcrits</td>
+                    <td>Analyses transcriptomiques.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h3>2.6. Extensions courantes</h3>
+
+    <div class="tableau-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Extension</th>
+                    <th>Utilisation habituelle</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>.fasta</td>
+                    <td>Séquences biologiques.</td>
+                </tr>
+
+                <tr>
+                    <td>.fa</td>
+                    <td>Extension abrégée de FASTA.</td>
+                </tr>
+
+                <tr>
+                    <td>.fna</td>
+                    <td>Séquences nucléotidiques.</td>
+                </tr>
+
+                <tr>
+                    <td>.faa</td>
+                    <td>Séquences protéiques.</td>
+                </tr>
+
+                <tr>
+                    <td>.fas</td>
+                    <td>Séquences au format FASTA.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="note-scientifique">
+        L'extension d'un fichier ne garantit pas
+        que son contenu respecte réellement
+        le format annoncé.
+    </p>
+
+    <h2>3. Le format FASTQ</h2>
+
+    <p>
+        Le format FASTQ permet de stocker des
+        séquences nucléotidiques accompagnées
+        d'informations sur la qualité de chaque base.
+    </p>
+
+    <p>
+        Il est largement utilisé pour représenter
+        les reads issus des technologies modernes
+        de séquençage.
+    </p>
+
+    <h3>3.1. Structure d'une entrée FASTQ</h3>
+
+    <pre><code>@read_001
+ATGCGTACGTAA
++
+IIIIII5555!!</code></pre>
+
+    <p>
+        Dans la représentation standard utilisée
+        par les pipelines NGS modernes, chaque
+        entrée FASTQ contient quatre lignes.
+    </p>
+
+    <figure>
+
+        <svg viewBox="0 0 760 310"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Les quatre lignes d'une entrée FASTQ">
+
+            <rect width="760" height="310"
+                  rx="15" fill="#f4f8fb"/>
+
+            <rect x="25" y="25" width="315"
+                  height="260" rx="12" fill="#152b3c"/>
+
+            <g font-family="monospace" font-size="23">
+
+                <text x="45" y="75"
+                      fill="#a4f3ef">@read_001</text>
+
+                <text x="45" y="135"
+                      fill="#ffffff">ATGCGTACGTAA</text>
+
+                <text x="45" y="195"
+                      fill="#f5c451">+</text>
+
+                <text x="45" y="255"
+                      fill="#b7f4df">IIIIII5555!!</text>
+
+            </g>
+
+            <g stroke="#007f89" stroke-width="2">
+
+                <line x1="345" y1="68" x2="395" y2="68"/>
+                <line x1="345" y1="128" x2="395" y2="128"/>
+                <line x1="345" y1="188" x2="395" y2="188"/>
+                <line x1="345" y1="248" x2="395" y2="248"/>
+
+            </g>
+
+            <g fill="#123b59" font-size="18">
+
+                <text x="410" y="73">1. Identifiant du read</text>
+                <text x="410" y="133">2. Séquence nucléotidique</text>
+                <text x="410" y="193">3. Ligne de séparation</text>
+                <text x="410" y="253">4. Qualité de chaque base</text>
+
+            </g>
+
+        </svg>
+
+        <figcaption>
+            Figure 13 — Structure standard d'une
+            entrée FASTQ sur quatre lignes.
+        </figcaption>
+
+    </figure>
+
+    <h3>3.2. Description des quatre lignes</h3>
+
+    <div class="tableau-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Ligne</th>
+                    <th>Contenu</th>
+                    <th>Rôle</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>1</td>
+                    <td>@read_001</td>
+                    <td>Identification de la lecture.</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>ATGCGTACGTAA</td>
+                    <td>Séquence nucléotidique.</td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>+</td>
+                    <td>Séparateur, éventuellement suivi de l'identifiant.</td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>IIIIII5555!!</td>
+                    <td>Scores de qualité encodés sous forme de caractères.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h3>3.3. Correspondance entre bases et qualités</h3>
+
+    <p>
+        Chaque nucléotide possède un caractère
+        de qualité correspondant.
+    </p>
+
+    <figure>
+
+        <svg viewBox="0 0 680 230"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Correspondance entre nucléotides et scores de qualité">
+
+            <rect width="680" height="230"
+                  rx="15" fill="#f4f8fb"/>
+
+            <g font-family="monospace"
+               font-size="23"
+               text-anchor="middle">
+
+                <text x="340" y="30"
+                      font-size="17" fill="#123b59">
+                    Séquence nucléotidique
+                </text>
+
+                <text x="340" y="70"
+                      fill="#123b59"
+                      letter-spacing="12">ATGCGTACGTAA</text>
+
+                <text x="340" y="110"
+                      fill="#64748b"
+                      letter-spacing="12">||||||||||||</text>
+
+                <text x="340" y="150"
+                      fill="#007f89"
+                      letter-spacing="12">IIIIII5555!!</text>
+
+                <text x="340" y="195"
+                      font-size="17" fill="#123b59">
+                    Caractères de qualité
+                </text>
+
+            </g>
+
+        </svg>
+
+        <figcaption>
+            Figure 14 — Correspondance position par
+            position entre une base et sa qualité.
+        </figcaption>
+
+    </figure>
+
+    <p>
+        Dans cet exemple, la séquence contient
+        12 nucléotides et la ligne de qualité
+        contient exactement 12 caractères.
+    </p>
+
+    <div class="a-retenir">
+
+        <strong>Règle fondamentale du format FASTQ</strong>
+
+        <p>
+            La longueur de la séquence doit être
+            identique à la longueur de sa chaîne
+            de caractères de qualité.
+        </p>
+
+        <p>
+            Une différence de longueur indique
+            une entrée FASTQ invalide.
+        </p>
+
+    </div>
+
+    <h3>3.4. Que signifient les caractères de qualité ?</h3>
+
+    <p>
+        Les caractères de la quatrième ligne
+        représentent des scores de qualité Phred.
+        Ces scores traduisent une estimation de
+        la probabilité d'erreur associée à
+        l'identification d'une base.
+    </p>
+
+    <p>
+        Dans l'encodage Phred+33, couramment utilisé
+        dans les données modernes, les caractères
+        suivants correspondent aux scores indiqués.
+    </p>
+
+    <div class="tableau-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Caractère</th>
+                    <th>Score Phred</th>
+                    <th>Probabilité d'erreur estimée</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>!</td>
+                    <td>Q0</td>
+                    <td>100 %</td>
+                </tr>
+
+                <tr>
+                    <td>+</td>
+                    <td>Q10</td>
+                    <td>10 %</td>
+                </tr>
+
+                <tr>
+                    <td>5</td>
+                    <td>Q20</td>
+                    <td>1 %</td>
+                </tr>
+
+                <tr>
+                    <td>?</td>
+                    <td>Q30</td>
+                    <td>0,1 %</td>
+                </tr>
+
+                <tr>
+                    <td>I</td>
+                    <td>Q40</td>
+                    <td>0,01 %</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p>
+        Nous approfondirons les scores Phred,
+        leur calcul et leur interprétation
+        dans le chapitre 4.
+    </p>
+
+    <h2>4. Comprendre les identifiants Illumina</h2>
+
+    <p>
+        Les identifiants des reads peuvent contenir
+        des informations sur l'instrument,
+        l'expérience de séquençage et l'origine
+        technique de chaque lecture.
+    </p>
+
+    <p>
+        Prenons un exemple fictif d'identifiant
+        de type Illumina CASAVA 1.8.
+    </p>
+
+    <pre><code>@M01234:56:ABC123:1:1101:1500:2000 1:N:0:ATCG</code></pre>
+
+    <div class="tableau-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Valeur</th>
+                    <th>Signification</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>M01234</td>
+                    <td>Identifiant de l'instrument.</td>
+                </tr>
+
+                <tr>
+                    <td>56</td>
+                    <td>Numéro du run de séquençage.</td>
+                </tr>
+
+                <tr>
+                    <td>ABC123</td>
+                    <td>Identifiant de la flow cell.</td>
+                </tr>
+
+                <tr>
+                    <td>1</td>
+                    <td>Numéro de la lane.</td>
+                </tr>
+
+                <tr>
+                    <td>1101</td>
+                    <td>Identifiant de la tile.</td>
+                </tr>
+
+                <tr>
+                    <td>1500</td>
+                    <td>Coordonnée X du cluster.</td>
+                </tr>
+
+                <tr>
+                    <td>2000</td>
+                    <td>Coordonnée Y du cluster.</td>
+                </tr>
+
+                <tr>
+                    <td>1</td>
+                    <td>Numéro du read : R1 ou R2.</td>
+                </tr>
+
+                <tr>
+                    <td>N</td>
+                    <td>Le read n'a pas échoué au filtre de l'instrument.</td>
+                </tr>
+
+                <tr>
+                    <td>0</td>
+                    <td>Indicateur de contrôle.</td>
+                </tr>
+
+                <tr>
+                    <td>ATCG</td>
+                    <td>Séquence d'index dans cet exemple.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h3>4.1. Pourquoi comprendre ces identifiants ?</h3>
+
+    <p>
+        L'analyse des identifiants peut contribuer
+        à identifier l'origine technique des reads,
+        à vérifier la correspondance des paires
+        R1 et R2 et à rechercher certaines anomalies
+        associées au séquençage.
+    </p>
+
+    <p>
+        Leur structure peut également être utile
+        lors de l'étude des duplications optiques
+        ou des effets liés aux différentes lanes.
+    </p>
+
+    <div class="a-retenir">
+
+        <strong>Attention</strong>
+
+        <p>
+            Tous les fichiers FASTQ ne possèdent
+            pas des identifiants de cette forme.
+            Leur structure dépend de la technologie,
+            du logiciel de conversion et de la
+            provenance des données.
+        </p>
+
+        <p>
+            Les fichiers téléchargés depuis
+            certaines banques publiques peuvent
+            notamment contenir des identifiants
+            réattribués.
+        </p>
+
+    </div>
+
+    <h2>5. Les codes nucléotidiques IUPAC</h2>
+
+    <p>
+        Une séquence nucléotidique ne contient
+        pas nécessairement uniquement les quatre
+        lettres A, T, G et C.
+    </p>
+
+    <p>
+        Les codes IUPAC permettent de représenter
+        des positions pour lesquelles plusieurs
+        nucléotides sont possibles.
+    </p>
+
+    <div class="tableau-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Bases possibles</th>
+                    <th>Nombre de possibilités</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr><td>A</td><td>A</td><td>1</td></tr>
+                <tr><td>T</td><td>T</td><td>1</td></tr>
+                <tr><td>G</td><td>G</td><td>1</td></tr>
+                <tr><td>C</td><td>C</td><td>1</td></tr>
+                <tr><td>R</td><td>A ou G</td><td>2</td></tr>
+                <tr><td>Y</td><td>C ou T</td><td>2</td></tr>
+                <tr><td>S</td><td>G ou C</td><td>2</td></tr>
+                <tr><td>W</td><td>A ou T</td><td>2</td></tr>
+                <tr><td>K</td><td>G ou T</td><td>2</td></tr>
+                <tr><td>M</td><td>A ou C</td><td>2</td></tr>
+                <tr><td>B</td><td>C, G ou T</td><td>3</td></tr>
+                <tr><td>D</td><td>A, G ou T</td><td>3</td></tr>
+                <tr><td>H</td><td>A, C ou T</td><td>3</td></tr>
+                <tr><td>V</td><td>A, C ou G</td><td>3</td></tr>
+                <tr><td>N</td><td>A, T, G ou C</td><td>4</td></tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h3>5.1. Que signifie la présence de N ?</h3>
+
+    <pre><code>ATGCGCNNATGC</code></pre>
+
+    <p>
+        Le symbole N représente une position
+        dont l'identité nucléotidique n'est
+        pas déterminée.
+    </p>
+
+    <p>
+        Son interprétation dépend du contexte
+        biologique et informatique.
+    </p>
+
+    <h4>Dans les reads de séquençage</h4>
+
+    <p>
+        Un N peut indiquer que le système de
+        basecalling n'a pas pu attribuer une
+        base avec une confiance suffisante.
+    </p>
+
+    <h4>Dans un assemblage de génome</h4>
+
+    <p>
+        Une succession de N peut représenter
+        une région non résolue entre deux
+        fragments assemblés.
+    </p>
+
+    <h4>Dans une amorce dégénérée</h4>
+
+    <p>
+        Le symbole N peut représenter une
+        position pour laquelle les quatre
+        nucléotides sont autorisés.
+    </p>
+
+    <h3>5.2. Application aux amorces dégénérées</h3>
+
+    <p>
+        Les amorces dégénérées sont utilisées
+        notamment pour amplifier des régions
+        homologues chez différents organismes,
+        malgré certaines variations de séquence.
+    </p>
+
+    <p>
+        Considérons l'amorce illustrative suivante :
+    </p>
+
+    <pre><code>ATGCSATYGC
+
+S = G ou C
+Y = C ou T</code></pre>
+
+    <p>
+        Cette représentation correspond à quatre
+        combinaisons nucléotidiques possibles.
+    </p>
+
+    <pre><code>ATGCGATCGC
+ATGCGATTGC
+ATGCCATCGC
+ATGCCATTGC</code></pre>
+
+    <p>
+        Le nombre de combinaisons est obtenu
+        en multipliant le nombre de possibilités
+        de chaque position dégénérée.
+    </p>
+
+    <pre><code>Nombre de combinaisons = 2 × 2 = 4</code></pre>
+
+    <div class="a-retenir">
+
+        <strong>Application au métabarcoding</strong>
+
+        <p>
+            Les amorces dégénérées peuvent permettre
+            de cibler une diversité plus importante
+            d'organismes.
+        </p>
+
+        <p>
+            Cependant, elles ne garantissent pas
+            une amplification équivalente de
+            toutes les espèces. Des biais
+            d'amplification peuvent subsister.
+        </p>
+
+    </div>
+
+    <h2>6. Comparaison des formats FASTA et FASTQ</h2>
+
+    <div class="tableau-scroll">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Caractéristique</th>
+                    <th>FASTA</th>
+                    <th>FASTQ</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Début de l'en-tête</td>
+                    <td>&gt;</td>
+                    <td>@</td>
+                </tr>
+
+                <tr>
+                    <td>Séquences nucléotidiques</td>
+                    <td>Oui</td>
+                    <td>Oui</td>
+                </tr>
+
+                <tr>
+                    <td>Séquences protéiques</td>
+                    <td>Oui</td>
+                    <td>Pas dans son usage NGS habituel</td>
+                </tr>
+
+                <tr>
+                    <td>Scores de qualité par base</td>
+                    <td>Non</td>
+                    <td>Oui</td>
+                </tr>
+
+                <tr>
+                    <td>Structure habituelle</td>
+                    <td>En-tête et une ou plusieurs lignes de séquence</td>
+                    <td>Quatre lignes par read</td>
+                </tr>
+
+                <tr>
+                    <td>Utilisation courante</td>
+                    <td>Références, contigs, protéines</td>
+                    <td>Reads de séquençage</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h3>6.1. Peut-on convertir un FASTQ en FASTA ?</h3>
+
+    <p>
+        Oui. La conversion consiste notamment
+        à conserver l'identifiant et la séquence,
+        sans conserver les scores de qualité.
+    </p>
+
+    <pre><code>FASTQ :
+
+@read_001
+ATGCGTACGTAA
++
+IIIIII5555!!
+
+FASTA :
+
+&gt;read_001
+ATGCGTACGTAA</code></pre>
+
+    <h3>6.2. Peut-on convertir un FASTA en FASTQ ?</h3>
+
+    <p>
+        Il est possible de générer artificiellement
+        un fichier FASTQ à partir d'un FASTA
+        en attribuant des scores de qualité fictifs.
+    </p>
+
+    <p>
+        Cependant, les véritables informations
+        de qualité du séquençage ne peuvent pas
+        être reconstruites à partir du FASTA seul.
+    </p>
+
+    <div class="a-retenir">
+
+        <strong>Conservation des données originales</strong>
+
+        <p>
+            Conservez les fichiers FASTQ originaux.
+            Une conversion vers FASTA entraîne
+            une perte des informations de qualité.
+        </p>
+
+    </div>
+
+<h3>6.3. Les autres formats de fichiers en génomique</h3>
+
+<p>
+    Les formats FASTA et FASTQ constituent souvent
+    le point de départ des analyses génomiques.
+    Cependant, chaque étape d'un workflow bioinformatique
+    peut produire de nouveaux types de fichiers.
+</p>
+
+<div class="tableau-scroll">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Format</th>
+                <th>Informations contenues</th>
+                <th>Utilisation principale</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>SAM</td>
+                <td>Informations d'alignement au format texte</td>
+                <td>Alignement des reads</td>
+            </tr>
+            <tr>
+                <td>BAM</td>
+                <td>Représentation binaire compressée du SAM</td>
+                <td>Stockage et analyse des alignements</td>
+            </tr>
+            <tr>
+                <td>CRAM</td>
+                <td>Alignements compressés, souvent à l'aide d'une référence</td>
+                <td>Optimisation du stockage</td>
+            </tr>
+            <tr>
+                <td>VCF</td>
+                <td>Variants génétiques</td>
+                <td>Analyse des SNP, indels et variants structuraux</td>
+            </tr>
+            <tr>
+                <td>BCF</td>
+                <td>Représentation binaire du VCF</td>
+                <td>Traitement des variants</td>
+            </tr>
+            <tr>
+                <td>GFF3</td>
+                <td>Annotations génomiques</td>
+                <td>Localisation des éléments génomiques</td>
+            </tr>
+            <tr>
+                <td>GTF</td>
+                <td>Annotations des gènes et transcrits</td>
+                <td>Annotation et transcriptomique</td>
+            </tr>
+            <tr>
+                <td>BED</td>
+                <td>Intervalles génomiques</td>
+                <td>Comparaison de régions génomiques</td>
+            </tr>
+            <tr>
+                <td>GFA</td>
+                <td>Graphes de séquences</td>
+                <td>Assemblage génomique</td>
+            </tr>
+            <tr>
+                <td>GenBank</td>
+                <td>Séquences et annotations biologiques</td>
+                <td>Documentation des séquences</td>
+            </tr>
+            <tr>
+                <td>POD5</td>
+                <td>Signaux électriques bruts</td>
+                <td>Séquençage Nanopore</td>
+            </tr>
+            <tr>
+                <td>BIOM</td>
+                <td>Tables d'observations et métadonnées</td>
+                <td>Analyse des communautés microbiennes</td>
+            </tr>
+            <tr>
+                <td>Newick</td>
+                <td>Arbres phylogénétiques</td>
+                <td>Études évolutives</td>
+            </tr>
+            <tr>
+                <td>CSV / TSV</td>
+                <td>Données tabulaires</td>
+                <td>Métadonnées et résultats d'analyse</td>
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+<h3>6.4. Les formats d'alignement : SAM, BAM et CRAM</h3>
+
+<p>
+    Lorsqu'un bioinformaticien dispose d'un génome
+    de référence, il peut rechercher les positions
+    auxquelles correspondent les reads de séquençage.
+    Cette opération est appelée alignement.
+</p>
+
+<p>
+    Les résultats peuvent être enregistrés dans
+    les formats SAM, BAM ou CRAM.
+</p>
+
+<h4>Le format SAM</h4>
+
+<p>
+    SAM signifie Sequence Alignment/Map.
+    Il s'agit d'un format textuel contenant
+    notamment l'identifiant du read, sa position
+    d'alignement, sa séquence et différentes
+    informations sur l'alignement.
+</p>
+
+<p>Exemple fictif d'un fichier SAM :</p>
+
+<pre><code>@HD	VN:1.6	SO:unknown
+@SQ	SN:chr1	LN:10000
+read_001	0	chr1	105	60	12M	*	0	0	ATGCGTACGTAA	IIIIIIIIIIII</code></pre>
+
+<div class="tableau-scroll">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Champ</th>
+                <th>Valeur</th>
+                <th>Signification</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr><td>QNAME</td><td>read_001</td><td>Identifiant du read</td></tr>
+            <tr><td>FLAG</td><td>0</td><td>Indicateurs binaires de l'alignement</td></tr>
+            <tr><td>RNAME</td><td>chr1</td><td>Séquence de référence</td></tr>
+            <tr><td>POS</td><td>105</td><td>Position de début, indexée à partir de 1</td></tr>
+            <tr><td>MAPQ</td><td>60</td><td>Qualité de placement du read</td></tr>
+            <tr><td>CIGAR</td><td>12M</td><td>12 positions alignées, avec correspondances ou substitutions possibles</td></tr>
+            <tr><td>RNEXT</td><td>*</td><td>Référence du read associé non renseignée</td></tr>
+            <tr><td>PNEXT</td><td>0</td><td>Position du read associé non renseignée</td></tr>
+            <tr><td>TLEN</td><td>0</td><td>Longueur observée du fragment non renseignée</td></tr>
+            <tr><td>SEQ</td><td>ATGCGTACGTAA</td><td>Séquence nucléotidique</td></tr>
+            <tr><td>QUAL</td><td>IIIIIIIIIIII</td><td>Qualités des bases</td></tr>
+        </tbody>
+    </table>
+
+</div>
+
+<div class="a-retenir">
+
+    <strong>Attention : MAPQ et qualité Phred</strong>
+
+    <p>
+        La qualité MAPQ renseigne sur la confiance
+        associée au placement d'un read sur une référence.
+        Elle ne doit pas être confondue avec les scores
+        de qualité associés à chaque base du read.
+    </p>
+
+</div>
+
+<h4>Le format BAM</h4>
+
+<p>
+    BAM est la représentation binaire compressée
+    du format SAM. Il permet de réduire la taille
+    des fichiers et de faciliter leur traitement
+    informatique.
+</p>
+
+<p>
+    Contrairement au SAM, un fichier BAM ne peut
+    pas être interprété directement avec un simple
+    éditeur de texte.
+</p>
+
+<p>
+    Le logiciel Samtools permet notamment
+    de visualiser son contenu :
+</p>
+
+<pre><code>samtools view alignement.bam | head</code></pre>
+
+<h4>Le format CRAM</h4>
+
+<p>
+    CRAM est un format conçu pour stocker
+    efficacement les données de séquençage
+    et d'alignement.
+</p>
+
+<p>
+    Il peut exploiter les informations d'une
+    séquence de référence afin de réduire
+    davantage la quantité de données stockées.
+    Selon son mode d'encodage, cette référence
+    peut être nécessaire pour relire le fichier.
+</p>
+
+<h4>Les fichiers d'index</h4>
+
+<p>
+    Certains fichiers sont accompagnés d'un index
+    permettant d'accéder rapidement à une région
+    génomique sans parcourir toutes les données.
+</p>
+
+<pre><code>alignement.bam
+alignement.bam.bai
+
+alignement.cram
+alignement.cram.crai
+
+reference.fasta
+reference.fasta.fai</code></pre>
+
+<p>
+    Les fichiers BAI, CRAI et FAI sont des index
+    associés respectivement aux fichiers BAM,
+    CRAM et FASTA. D'autres formats d'index,
+    comme CSI, existent également.
+</p>
+
+<h3>6.5. Les formats de variants : VCF et BCF</h3>
+
+<p>
+    Après l'alignement des reads, il est possible
+    de rechercher des différences génétiques
+    par rapport à une séquence de référence.
+</p>
+
+<p>
+    Ces différences peuvent correspondre à des
+    substitutions, des insertions, des délétions
+    ou des variants structuraux.
+</p>
+
+<h4>Le format VCF</h4>
+
+<p>
+    VCF signifie Variant Call Format.
+    Il permet de représenter les variants
+    génétiques et les informations associées.
+</p>
+
+<pre><code>##fileformat=VCFv4.3
+##contig=&lt;ID=chr1,length=10000&gt;
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chr1	105	.	A	G	60	PASS	.</code></pre>
+
+<div class="tableau-scroll">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Champ</th>
+                <th>Signification</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr><td>CHROM</td><td>Chromosome ou séquence de référence</td></tr>
+            <tr><td>POS</td><td>Position génomique, indexée à partir de 1</td></tr>
+            <tr><td>ID</td><td>Identifiant du variant</td></tr>
+            <tr><td>REF</td><td>Allèle de référence</td></tr>
+            <tr><td>ALT</td><td>Allèle alternatif</td></tr>
+            <tr><td>QUAL</td><td>Score de qualité de l'appel du variant</td></tr>
+            <tr><td>FILTER</td><td>Statut du filtrage</td></tr>
+            <tr><td>INFO</td><td>Informations complémentaires</td></tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+<figure>
+
+    <svg viewBox="0 0 640 230"
+         xmlns="http://www.w3.org/2000/svg"
+         role="img"
+         aria-label="Illustration d'une substitution nucléotidique">
+
+        <rect width="640" height="230"
+              rx="15" fill="#f4f8fb"/>
+
+        <rect x="310" y="35" width="38" height="150"
+              rx="6" fill="#f5c451" opacity="0.35"/>
+
+        <g font-size="18" fill="#123b59">
+
+            <text x="20" y="90">Référence</text>
+            <text x="20" y="160">Allèle alternatif</text>
+
+        </g>
+
+        <g font-family="monospace" font-size="26"
+           text-anchor="middle" fill="#123b59">
+
+            <text x="225" y="90">T</text>
+            <text x="277" y="90">C</text>
+            <text x="329" y="90" fill="#b45309">A</text>
+            <text x="381" y="90">T</text>
+            <text x="433" y="90">G</text>
+
+            <text x="225" y="160">T</text>
+            <text x="277" y="160">C</text>
+            <text x="329" y="160" fill="#16835d">G</text>
+            <text x="381" y="160">T</text>
+            <text x="433" y="160">G</text>
+
+        </g>
+
+        <text x="329" y="25"
+              font-size="16" text-anchor="middle"
+              fill="#123b59">Position 105</text>
+
+        <text x="329" y="210"
+              font-size="17" text-anchor="middle"
+              fill="#007f89">Substitution A vers G</text>
+
+    </svg>
+
+    <figcaption>
+        Figure 15 — Représentation fictive d'un
+        variant nucléotidique.
+    </figcaption>
+
+</figure>
+
+<p>
+    Dans cet exemple, à la position 105
+    du chromosome 1, l'allèle de référence
+    est A et l'allèle alternatif est G.
+</p>
+
+<p>
+    Un fichier VCF peut également contenir
+    les génotypes de plusieurs individus.
+</p>
+
+<h4>Le format BCF</h4>
+
+<p>
+    BCF est une représentation binaire du VCF,
+    conçue pour faciliter le stockage et
+    le traitement informatique des variants.
+</p>
+
+<p>
+    BCFtools permet notamment de manipuler
+    les fichiers VCF et BCF.
+</p>
+
+<pre><code>bcftools view variants.bcf | head</code></pre>
+
+<h3>6.6. Les formats d'annotation : GFF3 et GTF</h3>
+
+<p>
+    Connaître la séquence d'un génome ne suffit
+    pas pour comprendre son fonctionnement.
+    Il faut également identifier les régions
+    biologiquement importantes.
+</p>
+
+<p>
+    L'annotation génomique consiste notamment
+    à localiser les gènes, les exons, les introns,
+    les transcrits et les régions codantes.
+</p>
+
+<h4>Le format GFF3</h4>
+
+<p>
+    GFF3 signifie General Feature Format,
+    version 3. Il représente les caractéristiques
+    biologiques associées à des coordonnées génomiques.
+</p>
+
+<pre><code>##gff-version 3
+chr1	OMICScode	gene	1000	2000	.	+	.	ID=gene01
+chr1	OMICScode	mRNA	1000	2000	.	+	.	ID=mrna01;Parent=gene01
+chr1	OMICScode	exon	1000	1200	.	+	.	ID=exon01;Parent=mrna01
+chr1	OMICScode	exon	1600	2000	.	+	.	ID=exon02;Parent=mrna01</code></pre>
+
+<figure>
+
+    <svg viewBox="0 0 700 240"
+         xmlns="http://www.w3.org/2000/svg"
+         role="img"
+         aria-label="Représentation d'un gène et de ses deux exons">
+
+        <rect width="700" height="240"
+              rx="15" fill="#f4f8fb"/>
+
+        <rect x="70" y="45" width="560" height="30"
+              rx="5" fill="#123b59"/>
+
+        <text x="350" y="66"
+              text-anchor="middle"
+              font-size="18" fill="white">gene01</text>
+
+        <line x1="70" y1="140" x2="630" y2="140"
+              stroke="#94a3b8" stroke-width="4"/>
+
+        <rect x="70" y="120" width="112" height="40"
+              rx="4" fill="#007f89"/>
+
+        <rect x="406" y="120" width="224" height="40"
+              rx="4" fill="#007f89"/>
+
+        <g fill="#123b59" font-size="15"
+           text-anchor="middle">
+
+            <text x="70" y="105">1000</text>
+            <text x="182" y="105">1200</text>
+            <text x="406" y="105">1600</text>
+            <text x="630" y="105">2000</text>
+
+            <text x="126" y="185">Exon 1</text>
+            <text x="294" y="185">Intron</text>
+            <text x="518" y="185">Exon 2</text>
+
+        </g>
+
+    </svg>
+
+    <figcaption>
+        Figure 16 — Représentation simplifiée
+        d'une annotation génomique fictive.
+    </figcaption>
+
+</figure>
+
+<h4>Le format GTF</h4>
+
+<p>
+    GTF signifie Gene Transfer Format.
+    Il est notamment utilisé pour représenter
+    les annotations des gènes et des transcrits
+    dans les analyses RNA-seq.
+</p>
+
+<pre><code>chr1	OMICScode	exon	1000	1200	.	+	.	gene_id "gene01"; transcript_id "mrna01";</code></pre>
+
+<p>
+    GFF3 et GTF utilisent généralement des
+    coordonnées indexées à partir de 1,
+    avec les deux extrémités incluses.
+</p>
+
+<h3>6.7. Le format BED</h3>
+
+<p>
+    BED signifie Browser Extensible Data.
+    Il permet de représenter des intervalles
+    sur une séquence génomique.
+</p>
+
+<pre><code>chr1	1000	1500	region_01
+chr1	2500	3200	region_02</code></pre>
+
+<p>
+    Les trois premières colonnes correspondent
+    au chromosome, au début de la région
+    et à sa fin.
+</p>
+
+<div class="a-retenir">
+
+    <strong>Attention aux systèmes de coordonnées</strong>
+
+    <p>
+        Dans un fichier BED, la position de début
+        est indexée à partir de zéro et la position
+        de fin est exclue.
+    </p>
+
+    <p>
+        Une région BED allant de 1000 à 1500
+        contient donc 500 bases. Elle correspond
+        aux positions 1001 à 1500 incluses
+        dans un système indexé à partir de 1.
+    </p>
+
+    <p>
+        Une confusion entre les coordonnées BED,
+        GFF3 et VCF peut entraîner des erreurs
+        dans les analyses génomiques.
+    </p>
+
+</div>
+
+<h3>6.8. Les formats d'assemblage génomique</h3>
+
+<h4>Le format GFA</h4>
+
+<p>
+    GFA signifie Graphical Fragment Assembly.
+    Il permet de représenter des graphes de
+    séquences et leurs relations.
+</p>
+
+<p>
+    Certains logiciels d'assemblage, comme
+    hifiasm, produisent des fichiers GFA
+    représentant les graphes d'assemblage.
+</p>
+
+<pre><code>H	VN:Z:1.0
+S	contig1	ATGCGTAC
+S	contig2	GTACGGTT
+L	contig1	+	contig2	+	4M</code></pre>
+
+<figure>
+
+    <svg viewBox="0 0 650 190"
+         xmlns="http://www.w3.org/2000/svg"
+         role="img"
+         aria-label="Graphe simple de deux segments chevauchants">
+
+        <rect width="650" height="190"
+              rx="15" fill="#f4f8fb"/>
+
+        <rect x="30" y="55" width="230" height="70"
+              rx="12" fill="#123b59"/>
+
+        <rect x="390" y="55" width="230" height="70"
+              rx="12" fill="#007f89"/>
+
+        <line x1="260" y1="90" x2="380" y2="90"
+              stroke="#64748b" stroke-width="4"/>
+
+        <polygon points="390,90 375,82 375,98"
+                 fill="#64748b"/>
+
+        <g fill="white" text-anchor="middle"
+           font-size="19">
+
+            <text x="145" y="80">contig1</text>
+            <text x="145" y="108">ATGCGTAC</text>
+
+            <text x="505" y="80">contig2</text>
+            <text x="505" y="108">GTACGGTT</text>
+
+        </g>
+
+        <text x="325" y="155" text-anchor="middle"
+              font-size="16" fill="#123b59">
+            Chevauchement : GTAC
+        </text>
+
+    </svg>
+
+    <figcaption>
+        Figure 17 — Exemple simplifié de deux
+        segments reliés par un chevauchement.
+    </figcaption>
+
+</figure>
+
+<p>
+    Un fichier FASTA représente les séquences
+    assemblées, tandis qu'un fichier GFA peut
+    conserver des informations sur les relations
+    entre les segments du graphe.
+</p>
+
+<h4>Le format GenBank</h4>
+
+<p>
+    Le format GenBank permet de conserver
+    une séquence biologique accompagnée
+    d'informations descriptives et d'annotations.
+</p>
+
+<p>
+    Il peut notamment contenir le nom de
+    l'organisme, les références bibliographiques,
+    les coordonnées des gènes et les séquences
+    codantes.
+</p>
+
+<h3>6.9. Les formats spécialisés</h3>
+
+<h4>POD5 : données brutes Nanopore</h4>
+
+<p>
+    Le format POD5 permet de stocker les signaux
+    électriques bruts produits lors du séquençage
+    Nanopore ainsi que des métadonnées associées.
+</p>
+
+<p>
+    Le basecalling transforme ensuite ces signaux
+    en séquences nucléotidiques, qui peuvent être
+    exportées au format BAM ou FASTQ.
+</p>
+
+<h4>BIOM : diversité microbienne</h4>
+
+<p>
+    BIOM signifie Biological Observation Matrix.
+    Ce format permet de représenter des tables
+    d'observations biologiques, notamment les
+    abondances de taxons, d'ASV ou d'OTU
+    dans différents échantillons.
+</p>
+
+<p>Exemple de matrice d'abondance :</p>
+
+<div class="tableau-scroll">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ASV</th>
+                <th>Sol 01</th>
+                <th>Sol 02</th>
+                <th>Sol 03</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr><td>ASV_001</td><td>150</td><td>320</td><td>80</td></tr>
+            <tr><td>ASV_002</td><td>45</td><td>0</td><td>120</td></tr>
+            <tr><td>ASV_003</td><td>0</td><td>85</td><td>200</td></tr>
+            <tr><td>ASV_004</td><td>90</td><td>25</td><td>0</td></tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+<p class="note-scientifique">
+    Cette table illustre les informations biologiques
+    représentées par BIOM. Elle ne constitue pas
+    la structure informatique réelle d'un fichier BIOM.
+</p>
+
+<h4>Newick : arbres phylogénétiques</h4>
+
+<p>
+    Le format Newick permet de représenter
+    la topologie d'un arbre phylogénétique
+    et éventuellement les longueurs de ses branches.
+</p>
+
+<pre><code>((Espece_A:0.1,Espece_B:0.1):0.2,Espece_C:0.3);</code></pre>
+
+<figure>
+
+    <svg viewBox="0 0 600 230"
+         xmlns="http://www.w3.org/2000/svg"
+         role="img"
+         aria-label="Arbre phylogénétique de trois espèces">
+
+        <rect width="600" height="230"
+              rx="15" fill="#f4f8fb"/>
+
+        <g stroke="#007f89" stroke-width="3"
+           fill="none">
+
+            <path d="M50 135 H90 V85 H290"/>
+            <path d="M290 50 V120"/>
+            <path d="M290 50 H390"/>
+            <path d="M290 120 H390"/>
+            <path d="M90 85 V185 H390"/>
+
+        </g>
+
+        <g fill="#123b59" font-size="18">
+
+            <text x="405" y="56">Espèce A</text>
+            <text x="405" y="126">Espèce B</text>
+            <text x="405" y="191">Espèce C</text>
+
+        </g>
+
+    </svg>
+
+    <figcaption>
+        Figure 18 — Arbre phylogénétique fictif
+        correspondant à l'exemple Newick.
+    </figcaption>
+
+</figure>
+
+<h4>CSV et TSV : données tabulaires</h4>
+
+<p>
+    Les fichiers CSV et TSV sont fréquemment
+    utilisés pour stocker les métadonnées,
+    les résultats statistiques, les abondances
+    et les classifications taxonomiques.
+</p>
+
+<pre><code>Sample,Site,Type,Temperature
+S01,Site_A,Sol,18.5
+S02,Site_A,Racine,19.2
+S03,Site_B,Sol,21.4</code></pre>
+
+<p>
+    Les fichiers CSV utilisent habituellement
+    une virgule comme séparateur, tandis que
+    les fichiers TSV utilisent une tabulation.
+</p>
+
+<h3>6.10. Les formats dans les workflows bioinformatiques</h3>
+
+<p>
+    Un format de fichier ne doit pas être étudié
+    indépendamment de son contexte d'utilisation.
+    Il est important de comprendre à quelle étape
+    d'une analyse il intervient.
+</p>
+
+<h4>Workflow 1 — Détection de variants génétiques</h4>
+
+<div class="workflow-formats">
+
+    <div class="workflow-etape">
+        <strong>Données de séquençage</strong>
+        <span>FASTQ</span>
+    </div>
+
+    <div class="workflow-fleche">↓</div>
+
+    <div class="workflow-etape">
+        <strong>Contrôle qualité et filtrage</strong>
+        <span>FASTQ filtré</span>
+    </div>
+
+    <div class="workflow-fleche">↓</div>
+
+    <div class="workflow-etape">
+        <strong>Alignement sur une référence FASTA</strong>
+        <span>SAM / BAM / CRAM</span>
+    </div>
+
+    <div class="workflow-fleche">↓</div>
+
+    <div class="workflow-etape">
+        <strong>Détection des variants</strong>
+        <span>VCF / BCF</span>
+    </div>
+
+    <div class="workflow-fleche">↓</div>
+
+    <div class="workflow-etape">
+        <strong>Annotation et interprétation</strong>
+        <span>VCF annoté / TSV</span>
+    </div>
+
+</div>
+
+<h4>Workflow 2 — Assemblage de novo d'un génome</h4>
+
+<div class="workflow-formats">
+
+    <div class="workflow-etape">
+        <strong>Reads de séquençage</strong>
+        <span>FASTQ / BAM HiFi</span>
+    </div>
+
+    <div class="workflow-fleche">↓</div>
+
+    <div class="workflow-etape">
+        <strong>Assemblage de novo</strong>
+        <span>GFA / FASTA</span>
+    </div>
+
+    <div class="workflow-fleche">↓</div>
+
+    <div class="workflow-etape">
+        <strong>Évaluation et curation</strong>
+        <span>FASTA / BAM / TSV</span>
+    </div>
+
+    <div class="workflow-fleche">↓</div>
+
+    <div class="workflow-etape">
+        <strong>Annotation génomique</strong>
+        <span>GFF3 / GTF / FAA</span>
+    </div>
+
+    <div class="workflow-fleche">↓</div>
+
+    <div class="workflow-etape">
+        <strong>Génome final et annotations</strong>
+        <span>FASTA / GFF3 / GenBank</span>
+    </div>
+
+</div>
+
+<h4>Workflow 3 — Métabarcoding et diversité microbienne</h4>
+
+<div class="workflow-formats">
+
+    <div class="workflow-etape">
+        <strong>Données de séquençage</strong>
+        <span>FASTQ</span>
+    </div>
+
+    <div class="workflow-fleche">↓</div>
+
+    <div class="workflow-etape">
+        <strong>Suppression des amorces et filtrage</strong>
+        <span>FASTQ filtré ou données intermédiaires</span>
+    </div>
+
+    <div class="workflow-fleche">↓</div>
+
+    <div class="workflow-etape">
+        <strong>Inférence des ASV</strong>
+        <span>FASTA / Table d'abondance</span>
+    </div>
+
+    <div class="workflow-fleche">↓</div>
+
+    <div class="workflow-etape">
+        <strong>Assignation taxonomique</strong>
+        <span>CSV / TSV</span>
+    </div>
+
+    <div class="workflow-fleche">↓</div>
+
+    <div class="workflow-etape">
+        <strong>Analyses écologiques et statistiques</strong>
+        <span>BIOM / TSV / RDS</span>
+    </div>
+
+</div>
+
+<p class="note-scientifique">
+    Ces workflows sont des exemples pédagogiques.
+    Les formats réellement produits dépendent
+    des logiciels, des paramètres et des opérations
+    d'exportation utilisés.
+</p>
+
+<div class="a-retenir">
+
+    <strong>Comprendre avant d'automatiser</strong>
+
+    <p>
+        Avant d'utiliser un logiciel bioinformatique,
+        posez-vous les questions suivantes :
+    </p>
+
+    <ul>
+        <li>Quel format de fichier est attendu en entrée ?</li>
+        <li>Quelles informations contient ce fichier ?</li>
+        <li>Quel format sera produit en sortie ?</li>
+        <li>Un fichier de référence ou un index est-il nécessaire ?</li>
+        <li>Quelles informations seront conservées ou perdues ?</li>
+        <li>Quel système de coordonnées est utilisé ?</li>
+    </ul>
+
+</div>
+
+<h4>Documentation technique des formats</h4>
+
+<ul>
+
+    <li>
+        <a href="https://samtools.github.io/hts-specs/"
+           target="_blank" rel="noopener noreferrer">
+            Spécifications SAM, BAM, CRAM, VCF et BCF
+        </a>
+    </li>
+
+    <li>
+        <a href="https://samtools.github.io/"
+           target="_blank" rel="noopener noreferrer">
+            Samtools et BCFtools
+        </a>
+    </li>
+
+    <li>
+        <a href="https://github.com/The-Sequence-Ontology/Specifications"
+           target="_blank" rel="noopener noreferrer">
+            Sequence Ontology — Spécifications GFF3
+        </a>
+    </li>
+
+    <li>
+        <a href="https://genome.ucsc.edu/FAQ/FAQformat.html"
+           target="_blank" rel="noopener noreferrer">
+            UCSC Genome Browser — Formats génomiques
+        </a>
+    </li>
+
+    <li>
+        <a href="https://gfa-spec.github.io/GFA-spec/"
+           target="_blank" rel="noopener noreferrer">
+            Spécifications du format GFA
+        </a>
+    </li>
+
+    <li>
+        <a href="https://biom-format.org/"
+           target="_blank" rel="noopener noreferrer">
+            Documentation du format BIOM
+        </a>
+    </li>
+
+    <li>
+        <a href="https://pod5-file-format.readthedocs.io/"
+           target="_blank" rel="noopener noreferrer">
+            Documentation du format POD5
+        </a>
+    </li>
+
+</ul>
+
+    <h2>7. OMICScode Lab 04</h2>
+
+    <div class="lab">
+
+        <span class="surtitre">LABORATOIRE INTERACTIF</span>
+
+        <h3>Inspecteur de données FASTQ</h3>
+
+        <p>
+            Vous venez de recevoir un extrait de
+            données de séquençage. Votre mission
+            consiste à vérifier sa structure et
+            à produire les premières statistiques.
+        </p>
+
+        <label for="contenu-fastq">
+            Collez vos séquences au format FASTQ
+        </label>
+
+        <textarea id="contenu-fastq"
+                  rows="15"
+                  spellcheck="false">@sequence_01
+ATGCGTACGTAA
++
+IIIIIIIIIIII
+@sequence_02
+GCGCTATCGATC
++
+IIIIII555555
+@sequence_03
+ATATGCGCNNAT
++
+IIII5555!!!!
+@sequence_04
+GGCCGCGCATGC
++
+IIIIIIIIIIII
+@sequence_05
+ATATATGCTATA
++
+555555555555</textarea>
+
+        <button type="button" id="analyser-fastq">
+            Inspecter les données
+        </button>
+
+        <button type="button" id="tester-fastq-invalide">
+            Tester un fichier invalide
+        </button>
+
+        <button type="button" id="reset-fastq">
+            Réinitialiser
+        </button>
+
+        <div class="resultats"
+             id="resultats-fastq"
+             aria-live="polite">
+
+            Lancez l'analyse pour afficher les résultats.
+
+        </div>
+
+        <h3>Mission scientifique</h3>
+
+        <ol>
+
+            <li>
+                Analysez les cinq reads proposés.
+            </li>
+
+            <li>
+                Identifiez le nombre total de bases.
+            </li>
+
+            <li>
+                Repérez les bases indéterminées.
+            </li>
+
+            <li>
+                Comparez la qualité des différents reads.
+            </li>
+
+            <li>
+                Supprimez un caractère de qualité
+                et observez le résultat.
+            </li>
+
+            <li>
+                Testez un fichier FASTQ invalide.
+            </li>
+
+        </ol>
+
+        <p class="note-scientifique">
+            Cet outil pédagogique analyse des
+            entrées FASTQ standard sur quatre lignes
+            et suppose un encodage Phred+33.
+            Il est destiné à de petits jeux de
+            données et ne remplace pas un logiciel
+            de contrôle qualité professionnel.
+        </p>
+
+    </div>
+
+    <h2>8. Travaux pratiques sous Linux</h2>
+
+    <p>
+        Dans cette partie, nous allons apprendre
+        à créer, visualiser et manipuler des
+        fichiers FASTA et FASTQ à partir
+        d'un terminal Linux.
+    </p>
+
+    <div class="objectifs">
+
+        <h3>TP 01 — Premiers pas avec les données NGS</h3>
+
+        <p><strong>Niveau :</strong> débutant</p>
+
+        <p>
+            <strong>Environnement :</strong>
+            Linux, Ubuntu, WSL ou terminal compatible.
+        </p>
+
+        <p>
+            <strong>Données :</strong>
+            cinq séquences fictives de 12 nucléotides.
+        </p>
+
+        <p>
+            <strong>Objectif :</strong>
+            apprendre à manipuler des fichiers
+            biologiques sans interface graphique.
+        </p>
+
+    </div>
+
+    <h3>8.1. Créer un espace de travail</h3>
+
+    <pre><code>mkdir -p ~/omicscode_lab/tp01
+
+cd ~/omicscode_lab/tp01
+
+pwd</code></pre>
+
+    <div class="tableau-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Commande</th>
+                    <th>Fonction</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>mkdir -p</td>
+                    <td>Créer les répertoires nécessaires.</td>
+                </tr>
+
+                <tr>
+                    <td>cd</td>
+                    <td>Se déplacer dans un répertoire.</td>
+                </tr>
+
+                <tr>
+                    <td>pwd</td>
+                    <td>Afficher le répertoire courant.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h3>8.2. Créer un fichier FASTA</h3>
+
+    <p>
+        Copiez la commande suivante dans
+        votre terminal.
+    </p>
+
+    <pre><code>cat &gt; sequences.fasta &lt;&lt;'EOF'
+&gt;sequence_01
+ATGCGTACGTAA
+&gt;sequence_02
+GCGCTATCGATC
+&gt;sequence_03
+ATATGCGCNNAT
+&gt;sequence_04
+GGCCGCGCATGC
+&gt;sequence_05
+ATATATGCTATA
+EOF</code></pre>
+
+    <p>
+        La construction utilisée ici permet
+        d'écrire plusieurs lignes de texte
+        directement dans un fichier.
+    </p>
+
+    <p>
+        Attention : la redirection &gt; remplace
+        le contenu d'un fichier existant
+        portant le même nom.
+    </p>
+
+    <p>Affichez ensuite le contenu du fichier :</p>
+
+    <pre><code>cat sequences.fasta</code></pre>
+
+    <h3>8.3. Créer un fichier FASTQ</h3>
+
+    <pre><code>cat &gt; sequences.fastq &lt;&lt;'EOF'
+@sequence_01
+ATGCGTACGTAA
++
+IIIIIIIIIIII
+@sequence_02
+GCGCTATCGATC
++
+IIIIII555555
+@sequence_03
+ATATGCGCNNAT
++
+IIII5555!!!!
+@sequence_04
+GGCCGCGCATGC
++
+IIIIIIIIIIII
+@sequence_05
+ATATATGCTATA
++
+555555555555
+EOF</code></pre>
+
+    <p>Vérifiez que les deux fichiers existent :</p>
+
+    <pre><code>ls -lh</code></pre>
+
+    <h3>8.4. Visualiser les fichiers</h3>
+
+    <p>Afficher tout le contenu :</p>
+
+    <pre><code>cat sequences.fastq</code></pre>
+
+    <p>Afficher les quatre premières lignes :</p>
+
+    <pre><code>head -n 4 sequences.fastq</code></pre>
+
+    <p>Afficher les quatre dernières lignes :</p>
+
+    <pre><code>tail -n 4 sequences.fastq</code></pre>
+
+    <p>Explorer progressivement un fichier :</p>
+
+    <pre><code>less sequences.fastq</code></pre>
+
+    <p>
+        Appuyez sur la touche q pour quitter less.
+    </p>
+
+    <div class="a-retenir">
+
+        <strong>Bonne pratique</strong>
+
+        <p>
+            Évitez d'utiliser cat pour afficher
+            intégralement un fichier FASTQ
+            contenant plusieurs millions de reads.
+        </p>
+
+        <p>
+            Utilisez plutôt head, tail ou less
+            pour inspecter une partie du fichier.
+        </p>
+
+    </div>
+
+    <h3>8.5. Compter le nombre de lignes</h3>
+
+    <pre><code>wc -l sequences.fasta
+
+wc -l sequences.fastq</code></pre>
+
+    <p>Résultats attendus :</p>
+
+    <pre><code>10 sequences.fasta
+20 sequences.fastq</code></pre>
+
+    <h3>8.6. Compter les séquences FASTA</h3>
+
+    <pre><code>grep -c '^&gt;' sequences.fasta</code></pre>
+
+    <p>Résultat attendu :</p>
+
+    <pre><code>5</code></pre>
+
+    <p>
+        Le symbole ^ indique le début d'une ligne.
+        Cette commande compte donc les lignes
+        commençant par le caractère &gt;.
+    </p>
+
+    <h3>8.7. Compter les reads FASTQ</h3>
+
+    <p>
+        Pour un fichier FASTQ valide dont chaque
+        entrée contient exactement quatre lignes,
+        le nombre de reads correspond au nombre
+        total de lignes divisé par quatre.
+    </p>
+
+    <pre><code>awk 'END {print NR/4}' sequences.fastq</code></pre>
+
+    <p>Résultat attendu :</p>
+
+    <pre><code>5</code></pre>
+
+    <div class="a-retenir">
+
+        <strong>Une erreur fréquente chez les débutants</strong>
+
+        <p>
+            La commande suivante ne permet pas
+            de compter les reads FASTQ de manière
+            fiable dans tous les cas :
+        </p>
+
+        <pre><code>grep -c '^@' sequences.fastq</code></pre>
+
+        <p>
+            Le caractère @ peut également apparaître
+            au début d'une ligne de qualité.
+        </p>
+
+        <p>
+            Par ailleurs, diviser le nombre de lignes
+            par quatre ne valide pas la structure
+            du fichier. Pour des analyses réelles,
+            utilisez des outils spécialisés.
+        </p>
+
+    </div>
+
+    <h2>9. Compression des données de séquençage</h2>
+
+    <p>
+        Les fichiers FASTQ peuvent occuper
+        plusieurs gigaoctets d'espace disque.
+        Ils sont donc fréquemment distribués
+        sous une forme compressée.
+    </p>
+
+    <pre><code>sample_R1.fastq.gz
+sample_R2.fastq.gz</code></pre>
+
+    <h3>9.1. Compresser un fichier</h3>
+
+    <pre><code>gzip -k sequences.fastq</code></pre>
+
+    <p>
+        L'option -k permet de conserver
+        le fichier original.
+    </p>
+
+    <h3>9.2. Lire un fichier compressé</h3>
+
+    <pre><code>zcat sequences.fastq.gz | head -n 4</code></pre>
+
+    <p>
+        Le symbole |, appelé pipe, transmet
+        la sortie d'une commande à la suivante.
+    </p>
+
+    <p>
+        Ici, zcat décompresse le contenu vers
+        la sortie standard et head affiche
+        uniquement les quatre premières lignes.
+    </p>
+
+    <h3>9.3. Compter les lignes sans décompression permanente</h3>
+
+    <pre><code>zcat sequences.fastq.gz | wc -l</code></pre>
+
+    <p>Résultat attendu :</p>
+
+    <pre><code>20</code></pre>
+
+    <h3>9.4. Vérifier l'intégrité de la compression</h3>
+
+    <pre><code>gzip -t sequences.fastq.gz</code></pre>
+
+    <p>
+        Cette commande vérifie l'intégrité
+        du flux compressé. En cas de succès,
+        elle n'affiche normalement aucun message.
+    </p>
+
+    <p>
+        Elle ne vérifie toutefois pas si
+        les données décompressées respectent
+        les règles du format FASTQ.
+    </p>
+
+    <h2>10. Premières statistiques sur les séquences</h2>
+
+    <p>
+        Avant de lancer une analyse complexe,
+        le bioinformaticien doit caractériser
+        les données dont il dispose.
+    </p>
+
+    <p>
+        Cette première inspection permet
+        de mieux comprendre le volume,
+        la composition et la qualité des données.
+    </p>
+
+    <div class="tableau-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Indicateur</th>
+                    <th>Intérêt bioinformatique</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Nombre de reads</td>
+                    <td>Évaluer la quantité de lectures disponibles.</td>
+                </tr>
+
+                <tr>
+                    <td>Nombre total de bases</td>
+                    <td>Estimer le volume de données biologiques.</td>
+                </tr>
+
+                <tr>
+                    <td>Longueur moyenne</td>
+                    <td>Caractériser la taille des lectures.</td>
+                </tr>
+
+                <tr>
+                    <td>Longueur minimale et maximale</td>
+                    <td>Identifier la variabilité des longueurs.</td>
+                </tr>
+
+                <tr>
+                    <td>Contenu GC</td>
+                    <td>Étudier la composition nucléotidique.</td>
+                </tr>
+
+                <tr>
+                    <td>Nombre de bases N</td>
+                    <td>Identifier les positions indéterminées.</td>
+                </tr>
+
+                <tr>
+                    <td>Pourcentage de bases Q30</td>
+                    <td>Évaluer la proportion de bases ayant un score Phred supérieur ou égal à 30.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h3>10.1. Mission : caractériser notre jeu de données</h3>
+
+    <p>
+        À partir des cinq séquences fictives,
+        calculez manuellement les indicateurs
+        suivants avant de consulter la correction.
+    </p>
+
+    <ol>
+
+        <li>Nombre de reads.</li>
+
+        <li>Nombre total de nucléotides.</li>
+
+        <li>Longueur moyenne des reads.</li>
+
+        <li>Nombre de bases indéterminées.</li>
+
+        <li>Pourcentage de bases indéterminées.</li>
+
+        <li>Pourcentage de bases Q30.</li>
+
+    </ol>
+
+    <details>
+
+        <summary>Afficher la correction du TP</summary>
+
+        <pre><code>Nombre de reads : 5
+
+Nombre total de bases : 5 × 12 = 60
+
+Longueur moyenne : 60 / 5 = 12 nt
+
+Nombre de bases N : 2
+
+Pourcentage de N :
+
+(2 / 60) × 100 = 3,33 %
+
+Nombre de bases Q30 ou plus : 34
+
+Pourcentage de bases Q30 :
+
+(34 / 60) × 100 = 56,67 %</code></pre>
+
+        <p>
+            Dans cet exemple, le caractère I
+            correspond à un score Q40.
+            Les caractères 5 et ! correspondent
+            respectivement à Q20 et Q0.
+        </p>
+
+        <p>
+            Seules les 34 bases associées
+            au caractère I atteignent donc
+            le seuil Q30.
+        </p>
+
+    </details>
+
+    <h2>11. Les outils professionnels</h2>
+
+    <p>
+        Les commandes Linux sont utiles pour
+        effectuer une première inspection.
+        Cependant, l'analyse de millions de
+        séquences nécessite généralement
+        des logiciels spécialisés.
+    </p>
+
+    <div class="tableau-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Outil</th>
+                    <th>Fonction principale</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>SeqKit</td>
+                    <td>Manipulation et statistiques des fichiers FASTA et FASTQ.</td>
+                </tr>
+
+                <tr>
+                    <td>FastQC</td>
+                    <td>Contrôle qualité des données de séquençage.</td>
+                </tr>
+
+                <tr>
+                    <td>MultiQC</td>
+                    <td>Regroupement de rapports produits par différents outils.</td>
+                </tr>
+
+                <tr>
+                    <td>NanoPlot</td>
+                    <td>Visualisation des caractéristiques des données long reads.</td>
+                </tr>
+
+                <tr>
+                    <td>Cutadapt</td>
+                    <td>Suppression des adaptateurs et amorces, et filtrage.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p>
+        Nous apprendrons à installer, utiliser
+        et interpréter les résultats de ces
+        outils dans les prochains chapitres.
+    </p>
+
+    <h2>12. Évaluez vos connaissances</h2>
+
+    <form class="quiz" id="quiz-chapitre3">
+
+        <h3>Quiz — FASTA et FASTQ</h3>
+
+        <div class="question">
+
+            <p><strong>
+                1. Quel caractère indique le début
+                d'une entrée FASTA ?
+            </strong></p>
+
+            <label>
+                <input type="radio" name="q1" value="a" required>
+                @
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="b">
+                &gt;
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="c">
+                +
+            </label>
+
+        </div>
+
+        <div class="question">
+
+            <p><strong>
+                2. Combien de caractères de qualité
+                doit contenir un read de 150 nucléotides ?
+            </strong></p>
+
+            <label>
+                <input type="radio" name="q2" value="a" required>
+                75
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="b">
+                300
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="c">
+                150
+            </label>
+
+        </div>
+
+        <div class="question">
+
+            <p><strong>
+                3. Que représente le code IUPAC R ?
+            </strong></p>
+
+            <label>
+                <input type="radio" name="q3" value="a" required>
+                A ou G
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="b">
+                C ou T
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="c">
+                G ou C
+            </label>
+
+        </div>
+
+        <div class="question">
+
+            <p><strong>
+                4. Un fichier FASTQ valide sur quatre
+                lignes par entrée contient 400 000 lignes.
+                Combien contient-il de reads ?
+            </strong></p>
+
+            <label>
+                <input type="radio" name="q4" value="a" required>
+                400 000
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="b">
+                100 000
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="c">
+                200 000
+            </label>
+
+        </div>
+
+        <div class="question">
+
+            <p><strong>
+                5. Peut-on récupérer les scores de
+                qualité originaux à partir d'un
+                fichier FASTA seul ?
+            </strong></p>
+
+            <label>
+                <input type="radio" name="q5" value="a" required>
+                Oui
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="b">
+                Non
+            </label>
+
+        </div>
+
+        <div class="question">
+
+            <p><strong>
+                6. La commande gzip -t permet-elle
+                de vérifier la validité biologique
+                et la structure d'un fichier FASTQ ?
+            </strong></p>
+
+            <label>
+                <input type="radio" name="q6" value="a" required>
+                Oui
+            </label>
+
+            <label>
+                <input type="radio" name="q6" value="b">
+                Non, elle vérifie l'intégrité de la compression.
+            </label>
+
+        </div>
+
+        <button type="submit">
+            Corriger mes réponses
+        </button>
+
+        <button type="reset">
+            Recommencer
+        </button>
+
+        <div class="resultats"
+             id="resultat-quiz3"
+             aria-live="polite">
+        </div>
+
+    </form>
+
+    <h2>13. L'essentiel à retenir</h2>
+
+    <ul>
+
+        <li>
+            FASTA permet de stocker des séquences
+            nucléotidiques ou protéiques.
+        </li>
+
+        <li>
+            FASTQ conserve les séquences et leurs
+            informations de qualité par base.
+        </li>
+
+        <li>
+            Une entrée FASTQ standard contient
+            quatre lignes.
+        </li>
+
+        <li>
+            La longueur de la séquence doit
+            correspondre à celle des qualités.
+        </li>
+
+        <li>
+            Les codes IUPAC permettent de
+            représenter les ambiguïtés nucléotidiques.
+        </li>
+
+        <li>
+            Les commandes Linux permettent
+            d'explorer les fichiers biologiques.
+        </li>
+
+        <li>
+            Les fichiers compressés peuvent
+            être consultés sans décompression
+            permanente.
+        </li>
+
+        <li>
+            L'inspection des données constitue
+            une étape essentielle avant toute
+            analyse bioinformatique.
+        </li>
+
+    </ul>
+
+    <h2>14. Références et ressources scientifiques</h2>
+
+    <ul>
+
+        <li>
+            <a href="https://doi.org/10.1093/nar/gkp1137"
+               target="_blank" rel="noopener noreferrer">
+                Cock et al. (2010).
+                The Sanger FASTQ file format for sequences
+                with quality scores, and the Solexa/Illumina
+                FASTQ variants.
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.ncbi.nlm.nih.gov/genbank/fastaformat/"
+               target="_blank" rel="noopener noreferrer">
+                NCBI — Format FASTA
+            </a>
+        </li>
+
+        <li>
+            <a href="https://bioinf.shenwei.me/seqkit/"
+               target="_blank" rel="noopener noreferrer">
+                SeqKit — Documentation officielle
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/"
+               target="_blank" rel="noopener noreferrer">
+                FastQC — Documentation officielle
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.gnu.org/software/coreutils/manual/"
+               target="_blank" rel="noopener noreferrer">
+                GNU Coreutils — Documentation des commandes
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.ebi.ac.uk/training/"
+               target="_blank" rel="noopener noreferrer">
+                EMBL-EBI Training
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="navigation-chapitres">
+
+        <a href="chapitre2.html" class="bouton-cours">
+            ← Chapitre 2
+        </a>
+
+        <a href="formation.html" class="bouton-cours">
+            Programme de la formation
+        </a>
+
+    </div>
+
+</main>
+
+<footer class="cours-footer">
+
+    <h3>OMICScode</h3>
+
+    <p>Comprendre le vivant, maîtriser les données.</p>
+
+    <p>Formation conçue par Dorese Sinde.</p>
+
+    <p>© 2026 OMICScode — Tous droits réservés.</p>
+
+</footer>
+
+</body>
+</html>
+

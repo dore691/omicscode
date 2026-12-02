@@ -1,0 +1,987 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chapitre 1 - Les fondamentaux de la génomique | OMICScode</title>
+
+    <link rel="stylesheet" href="cours.css">
+    <script src="cours.js" defer></script>
+</head>
+
+<body>
+
+<header class="cours-header">
+    <nav class="cours-nav">
+        <a href="../index.html" class="cours-logo">
+            <img src="../images/logo.png" alt="Logo OMICScode">
+        </a>
+
+        <a href="formation.html" class="retour">
+            ← Programme de la formation
+        </a>
+    </nav>
+</header>
+
+<main class="contenu-cours">
+
+    <span class="surtitre">GÉNOMIQUE &amp; NGS — CHAPITRE 01</span>
+
+    <h1>Les fondamentaux de la génomique</h1>
+
+    <p>
+        Avant de manipuler des fichiers de séquençage ou
+        d'utiliser des logiciels bioinformatiques, il est
+        indispensable de comprendre la nature biologique
+        des données que nous allons analyser.
+    </p>
+
+    <div class="cours-infos">
+        <span>🎓 Niveau débutant</span>
+        <span>🧬 Théorie et pratique</span>
+    </div>
+
+    <div class="objectifs">
+        <h3>Objectifs pédagogiques</h3>
+
+        <p>À la fin de ce chapitre, vous serez capable de :</p>
+
+        <ul>
+            <li>Comprendre la structure de l'ADN.</li>
+            <li>Distinguer un gène, un chromosome et un génome.</li>
+            <li>Comprendre les notions de complémentarité et d'orientation.</li>
+            <li>Distinguer la génétique, la génomique et la bioinformatique.</li>
+            <li>Calculer la composition nucléotidique d'une séquence.</li>
+            <li>Comprendre les grandes étapes d'une analyse génomique.</li>
+        </ul>
+    </div>
+
+    <h2>1. Qu'est-ce que l'ADN ?</h2>
+
+    <p>
+        L'acide désoxyribonucléique (ADN) est une molécule
+        qui porte l'information génétique des organismes
+        cellulaires et de nombreux virus.
+    </p>
+
+    <p>
+        L'ADN est constitué d'une succession de nucléotides.
+        Chaque nucléotide comprend un groupement phosphate,
+        un sucre appelé désoxyribose et une base azotée.
+    </p>
+
+    <div class="tableau-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Base azotée</th>
+                    <th>Symbole</th>
+                    <th>Famille</th>
+                    <th>Base complémentaire</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Adénine</td>
+                    <td>A</td>
+                    <td>Purine</td>
+                    <td>T</td>
+                </tr>
+                <tr>
+                    <td>Thymine</td>
+                    <td>T</td>
+                    <td>Pyrimidine</td>
+                    <td>A</td>
+                </tr>
+                <tr>
+                    <td>Guanine</td>
+                    <td>G</td>
+                    <td>Purine</td>
+                    <td>C</td>
+                </tr>
+                <tr>
+                    <td>Cytosine</td>
+                    <td>C</td>
+                    <td>Pyrimidine</td>
+                    <td>G</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>1.1. Complémentarité des bases</h3>
+
+    <p>
+        Dans l'ADN double brin, l'adénine s'associe
+        à la thymine par deux liaisons hydrogène,
+        tandis que la guanine s'associe à la cytosine
+        par trois liaisons hydrogène.
+    </p>
+
+    <figure>
+
+        <svg viewBox="0 0 640 230"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Schéma de deux brins complémentaires et antiparallèles">
+
+            <rect width="640" height="230"
+                  rx="15" fill="#f0fafb"/>
+
+            <line x1="75" y1="65" x2="565" y2="65"
+                  stroke="#123b59" stroke-width="5"/>
+
+            <line x1="75" y1="165" x2="565" y2="165"
+                  stroke="#123b59" stroke-width="5"/>
+
+            <g stroke="#64748b" stroke-width="2"
+               stroke-dasharray="5 5">
+                <line x1="120" y1="85" x2="120" y2="145"/>
+                <line x1="220" y1="85" x2="220" y2="145"/>
+                <line x1="320" y1="85" x2="320" y2="145"/>
+                <line x1="420" y1="85" x2="420" y2="145"/>
+                <line x1="520" y1="85" x2="520" y2="145"/>
+            </g>
+
+            <g fill="#16835d">
+                <circle cx="120" cy="65" r="23"/>
+                <circle cx="420" cy="165" r="23"/>
+            </g>
+
+            <g fill="#d97706">
+                <circle cx="120" cy="165" r="23"/>
+                <circle cx="420" cy="65" r="23"/>
+            </g>
+
+            <g fill="#2563eb">
+                <circle cx="220" cy="65" r="23"/>
+                <circle cx="320" cy="165" r="23"/>
+                <circle cx="520" cy="65" r="23"/>
+            </g>
+
+            <g fill="#9333a8">
+                <circle cx="220" cy="165" r="23"/>
+                <circle cx="320" cy="65" r="23"/>
+                <circle cx="520" cy="165" r="23"/>
+            </g>
+
+            <g fill="white" font-size="23"
+               font-weight="bold" text-anchor="middle">
+
+                <text x="120" y="73">A</text>
+                <text x="220" y="73">G</text>
+                <text x="320" y="73">C</text>
+                <text x="420" y="73">T</text>
+                <text x="520" y="73">G</text>
+
+                <text x="120" y="173">T</text>
+                <text x="220" y="173">C</text>
+                <text x="320" y="173">G</text>
+                <text x="420" y="173">A</text>
+                <text x="520" y="173">C</text>
+
+            </g>
+
+            <g fill="#123b59" font-size="20"
+               font-weight="bold">
+
+                <text x="30" y="72">5′</text>
+                <text x="580" y="72">3′</text>
+                <text x="30" y="172">3′</text>
+                <text x="580" y="172">5′</text>
+
+            </g>
+
+        </svg>
+
+        <figcaption>
+            Figure 1 — Représentation simplifiée de deux
+            brins d'ADN complémentaires et antiparallèles.
+            Les pointillés symbolisent les interactions
+            entre les bases.
+        </figcaption>
+
+    </figure>
+
+    <h3>1.2. Orientation des séquences</h3>
+
+    <p>
+        Les deux brins d'ADN sont antiparallèles.
+        L'un est orienté de 5′ vers 3′ et l'autre
+        de 3′ vers 5′.
+    </p>
+
+    <p>
+        Par convention, les séquences nucléotidiques
+        sont généralement écrites dans le sens 5′ vers 3′.
+    </p>
+
+    <pre><code>Brin initial      5′ ATGCCGTA 3′
+Complémentaire    3′ TACGGCAT 5′
+
+Reverse complement :
+
+                  5′ TACGGCAT 3′</code></pre>
+
+    <p>
+        Attention : pour obtenir le reverse complement,
+        il faut complémenter les bases puis inverser
+        leur ordre.
+    </p>
+
+    <pre><code>Séquence initiale : ATGCCGTA
+Complémentaire    : TACGGCAT
+Ordre inversé     : TACGGCAT</code></pre>
+
+    <p>
+        Dans cet exemple, la séquence complémentaire
+        est identique à sa propre inversion.
+        Prenons un autre exemple pour mieux comprendre.
+    </p>
+
+    <pre><code>Séquence initiale : ATGCG
+Complémentaire    : TACGC
+Reverse complement : CGCAT</code></pre>
+
+    <div class="a-retenir">
+        <strong>Application bioinformatique</strong>
+
+        <p>
+            Le reverse complement est notamment utilisé
+            dans la recherche de motifs, l'alignement
+            des séquences et certaines analyses
+            de données de séquençage paired-end.
+        </p>
+    </div>
+
+    <h2>2. Du nucléotide au génome</h2>
+
+    <figure>
+
+        <svg viewBox="0 0 700 200"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Organisation de l'information génétique">
+
+            <rect width="700" height="200"
+                  rx="15" fill="#f4f8fb"/>
+
+            <g fill="#123b59">
+
+                <rect x="15" y="45" width="145"
+                      height="100" rx="12"/>
+
+                <rect x="190" y="45" width="145"
+                      height="100" rx="12"/>
+
+                <rect x="365" y="45" width="145"
+                      height="100" rx="12"/>
+
+                <rect x="540" y="45" width="145"
+                      height="100" rx="12"/>
+
+            </g>
+
+            <g fill="white" font-size="17"
+               text-anchor="middle">
+
+                <text x="87" y="85">Nucléotides</text>
+                <text x="87" y="115">A T G C</text>
+
+                <text x="262" y="85">ADN</text>
+                <text x="262" y="115">Séquence</text>
+
+                <text x="437" y="85">Chromosome</text>
+                <text x="437" y="115">ADN organisé</text>
+
+                <text x="612" y="85">Génome</text>
+                <text x="612" y="115">Ensemble</text>
+
+            </g>
+
+            <g fill="#00a6b2" font-size="28">
+                <text x="163" y="103">→</text>
+                <text x="338" y="103">→</text>
+                <text x="513" y="103">→</text>
+            </g>
+
+        </svg>
+
+        <figcaption>
+            Figure 2 — Organisation simplifiée
+            de l'information génétique.
+        </figcaption>
+
+    </figure>
+
+    <div class="tableau-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Terme</th>
+                    <th>Définition</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Nucléotide</td>
+                    <td>Unité constitutive des acides nucléiques.</td>
+                </tr>
+                <tr>
+                    <td>ADN</td>
+                    <td>Molécule portant l'information génétique.</td>
+                </tr>
+                <tr>
+                    <td>Gène</td>
+                    <td>
+                        Région génétique dont l'expression
+                        contribue à la production d'un ARN
+                        fonctionnel ou d'une protéine.
+                    </td>
+                </tr>
+                <tr>
+                    <td>Chromosome</td>
+                    <td>
+                        Structure constituée d'ADN organisé
+                        et associé à des protéines.
+                    </td>
+                </tr>
+                <tr>
+                    <td>Génome</td>
+                    <td>
+                        Ensemble du matériel génétique
+                        d'un organisme ou d'un virus.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="a-retenir">
+        <strong>Le génome ne contient pas uniquement des gènes.</strong>
+
+        <p>
+            Il comprend également des régions régulatrices,
+            des séquences répétées, des régions intergéniques
+            et d'autres séquences non codantes.
+        </p>
+    </div>
+
+    <h2>3. Génétique, génomique et bioinformatique</h2>
+
+    <div class="tableau-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Discipline</th>
+                    <th>Objet d'étude</th>
+                    <th>Exemple</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Génétique</td>
+                    <td>Hérédité et variation génétique.</td>
+                    <td>Transmission d'un caractère.</td>
+                </tr>
+                <tr>
+                    <td>Génomique</td>
+                    <td>Étude des génomes dans leur ensemble.</td>
+                    <td>Comparaison de génomes bactériens.</td>
+                </tr>
+                <tr>
+                    <td>Bioinformatique</td>
+                    <td>
+                        Analyse des données biologiques
+                        par des méthodes informatiques,
+                        statistiques et mathématiques.
+                    </td>
+                    <td>Assemblage d'un génome.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>4. La taille des génomes</h2>
+
+    <p>
+        La taille d'un génome est généralement exprimée
+        en bases ou en paires de bases pour l'ADN double brin.
+    </p>
+
+    <ul>
+        <li>1 kb = 1 000 bases ou paires de bases.</li>
+        <li>1 Mb = 1 000 000 bases ou paires de bases.</li>
+        <li>1 Gb = 1 000 000 000 bases ou paires de bases.</li>
+    </ul>
+
+    <div class="tableau-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Organisme ou virus</th>
+                    <th>Taille approximative du génome</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>SARS-CoV-2 (génome ARN)</td>
+                    <td>30 kb</td>
+                </tr>
+                <tr>
+                    <td><i>Escherichia coli</i> K-12</td>
+                    <td>4,6 Mb</td>
+                </tr>
+                <tr>
+                    <td><i>Saccharomyces cerevisiae</i></td>
+                    <td>12,1 Mb</td>
+                </tr>
+                <tr>
+                    <td><i>Arabidopsis thaliana</i></td>
+                    <td>135 Mb</td>
+                </tr>
+                <tr>
+                    <td><i>Homo sapiens</i></td>
+                    <td>3,1 Gb</td>
+                </tr>
+                <tr>
+                    <td>Blé tendre</td>
+                    <td>16 Gb</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>
+        Ces valeurs sont des ordres de grandeur.
+        Elles peuvent varier selon les souches,
+        les individus, les références génomiques
+        et les méthodes d'estimation.
+    </p>
+
+    <div class="a-retenir">
+        <strong>Question scientifique</strong>
+
+        <p>
+            Pourquoi le génome du blé est-il beaucoup
+            plus grand que celui de l'être humain ?
+        </p>
+
+        <details>
+            <summary>Afficher l'explication</summary>
+
+            <p>
+                Le blé tendre est hexaploïde : il possède
+                trois sous-génomes, chacun représenté
+                par deux jeux de chromosomes.
+                Son génome contient également une grande
+                proportion de séquences répétées.
+                La taille d'un génome n'est donc pas
+                directement proportionnelle à la
+                complexité biologique d'un organisme.
+            </p>
+        </details>
+    </div>
+
+    <h2>5. Les principales branches de la génomique</h2>
+
+    <div class="tableau-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Domaine</th>
+                    <th>Objectif</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Génomique structurale</td>
+                    <td>Étudier la structure et l'organisation des génomes.</td>
+                </tr>
+                <tr>
+                    <td>Génomique fonctionnelle</td>
+                    <td>Comprendre les fonctions et l'expression des gènes.</td>
+                </tr>
+                <tr>
+                    <td>Génomique comparative</td>
+                    <td>Comparer les génomes de différents organismes.</td>
+                </tr>
+                <tr>
+                    <td>Génomique des populations</td>
+                    <td>Étudier la variation génétique au sein des populations.</td>
+                </tr>
+                <tr>
+                    <td>Métagénomique</td>
+                    <td>Étudier le matériel génétique issu de communautés d'organismes.</td>
+                </tr>
+                <tr>
+                    <td>Épigénomique</td>
+                    <td>Étudier les marques et états épigénétiques à l'échelle du génome.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>6. Du prélèvement biologique aux données numériques</h2>
+
+    <p>
+        Un projet de génomique commence généralement
+        par une question biologique. Le séquençage
+        permet ensuite de produire des données
+        qui seront analysées par des méthodes bioinformatiques.
+    </p>
+
+    <figure>
+
+        <svg viewBox="0 0 500 630"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Étapes d'un projet de génomique">
+
+            <rect width="500" height="630"
+                  rx="15" fill="#f4f8fb"/>
+
+            <g fill="#123b59">
+                <rect x="50" y="20" width="400" height="60" rx="10"/>
+                <rect x="50" y="108" width="400" height="60" rx="10"/>
+                <rect x="50" y="196" width="400" height="60" rx="10"/>
+                <rect x="50" y="284" width="400" height="60" rx="10"/>
+                <rect x="50" y="372" width="400" height="60" rx="10"/>
+                <rect x="50" y="460" width="400" height="60" rx="10"/>
+                <rect x="50" y="548" width="400" height="60" rx="10"/>
+            </g>
+
+            <g fill="white" text-anchor="middle"
+               font-size="19">
+
+                <text x="250" y="57">Échantillon biologique</text>
+                <text x="250" y="145">Extraction de l'ADN</text>
+                <text x="250" y="233">Préparation des librairies</text>
+                <text x="250" y="321">Séquençage</text>
+                <text x="250" y="409">Données numériques (reads)</text>
+                <text x="250" y="497">Analyses bioinformatiques</text>
+                <text x="250" y="585">Interprétation biologique</text>
+
+            </g>
+
+            <g fill="#00a6b2" text-anchor="middle"
+               font-size="26">
+
+                <text x="250" y="103">↓</text>
+                <text x="250" y="191">↓</text>
+                <text x="250" y="279">↓</text>
+                <text x="250" y="367">↓</text>
+                <text x="250" y="455">↓</text>
+                <text x="250" y="543">↓</text>
+
+            </g>
+
+        </svg>
+
+        <figcaption>
+            Figure 3 — Les grandes étapes d'un projet
+            de séquençage de l'ADN.
+        </figcaption>
+
+    </figure>
+
+    <div class="a-retenir">
+        <strong>Comprendre avant d'automatiser.</strong>
+
+        <p>
+            Une analyse bioinformatique pertinente nécessite
+            de connaître l'origine des échantillons,
+            le protocole expérimental, la technologie
+            de séquençage et la question biologique.
+        </p>
+    </div>
+
+    <h2>7. Comprendre la composition nucléotidique</h2>
+
+    <p>
+        La composition nucléotidique correspond
+        aux proportions des différentes bases
+        présentes dans une séquence.
+    </p>
+
+    <p>
+        Le pourcentage de GC représente la proportion
+        de guanines et de cytosines parmi les bases
+        considérées dans le calcul.
+    </p>
+
+    <pre><code>GC (%) = [(G + C) / (A + T + G + C)] × 100</code></pre>
+
+    <p>
+        Dans notre laboratoire interactif, les bases
+        indéterminées N sont exclues du dénominateur.
+        D'autres logiciels peuvent utiliser une convention
+        différente.
+    </p>
+
+    <h3>Exemple de calcul</h3>
+
+    <pre><code>Séquence : ATGCGCTAAT
+
+A = 3
+T = 3
+G = 2
+C = 2
+
+Longueur = 10 nucléotides
+
+GC = [(2 + 2) / 10] × 100
+
+GC = 40 %</code></pre>
+
+    <h2>8. OMICScode Lab 01</h2>
+
+    <div class="lab">
+
+        <span class="surtitre">LABORATOIRE INTERACTIF</span>
+
+        <h3>Analysez votre propre séquence d'ADN</h3>
+
+        <p>
+            Vous êtes bioinformaticien et vous venez
+            de recevoir une séquence nucléotidique.
+            Votre mission consiste à caractériser
+            cette séquence.
+        </p>
+
+        <label for="sequence-adn">
+            Saisissez une séquence ADN (A, T, G, C, N)
+        </label>
+
+        <textarea id="sequence-adn"
+                  spellcheck="false">ATGCGGCTATCGATCGGCTA</textarea>
+
+        <button type="button" id="analyser-adn">
+            Analyser la séquence
+        </button>
+
+        <button type="button" id="reset-adn">
+            Réinitialiser
+        </button>
+
+        <div class="resultats"
+             id="resultats-adn"
+             aria-live="polite">
+
+            Cliquez sur « Analyser la séquence »
+            pour afficher les résultats.
+
+        </div>
+
+        <h3>Mission scientifique</h3>
+
+        <ol>
+            <li>Analysez la séquence proposée.</li>
+            <li>Créez une séquence riche en GC.</li>
+            <li>Créez une séquence riche en AT.</li>
+            <li>Introduisez plusieurs bases N.</li>
+            <li>Comparez les résultats obtenus.</li>
+        </ol>
+
+        
+<details>
+    
+    <summary>
+        Pourquoi est-il important de connaître
+        le pourcentage de GC ?
+    </summary>
+
+    <h3>1. Stabilité thermique de l'ADN</h3>
+
+    <p>
+        Les paires G-C possèdent trois liaisons hydrogène,
+        contre deux pour les paires A-T. La composition
+        nucléotidique et les interactions d'empilement
+        des bases influencent la stabilité de la double
+        hélice. À conditions comparables, une séquence
+        riche en GC présente généralement une température
+        de fusion plus élevée.
+    </p>
+
+    <h3>2. Optimisation des expériences de PCR</h3>
+
+    <p>
+        Le contenu en GC intervient dans la conception
+        des amorces et l'estimation de leur température
+        de fusion (Tm). Les séquences très riches en GC
+        peuvent présenter des difficultés de dénaturation
+        et former des structures secondaires susceptibles
+        de perturber leur amplification.
+    </p>
+
+    <h3>3. Régulation de l'expression génique</h3>
+
+    <p>
+        Chez de nombreux vertébrés, certaines régions
+        promotrices sont riches en GC et contiennent
+        des îlots CpG. La méthylation des cytosines
+        dans ces régions peut intervenir dans la
+        régulation de l'expression des gènes.
+        Cependant, une forte teneur en GC ne signifie
+        pas nécessairement une expression génique élevée.
+    </p>
+
+    <h3>4. Contrôle qualité des données de séquençage</h3>
+
+    <p>
+        Des logiciels comme FastQC permettent d'étudier
+        la distribution du contenu en GC des reads.
+        Une distribution inhabituelle peut suggérer
+        une contamination, un biais expérimental
+        ou la présence de différentes populations
+        de séquences.
+    </p>
+
+    <h3>5. Détection des contaminations génomiques</h3>
+
+    <p>
+        Lors d'un assemblage de génome, le contenu
+        en GC des contigs peut être étudié conjointement
+        avec leur profondeur de couverture et leur
+        assignation taxonomique.
+    </p>
+
+    <p>
+        Des outils comme BlobToolKit permettent de
+        visualiser ces caractéristiques afin d'identifier
+        des contigs atypiques et d'examiner leur origine.
+    </p>
+
+    <h3>6. Génomique comparative et évolution</h3>
+
+    <p>
+        Le contenu en GC varie entre les organismes
+        et entre les différentes régions d'un même
+        génome. Son étude contribue à caractériser
+        les génomes et à mieux comprendre certaines
+        particularités évolutives.
+    </p>
+
+    <div class="a-retenir">
+
+        <strong>Attention à l'interprétation</strong>
+
+        <p>
+            Le pourcentage de GC est un indicateur
+            biologique et bioinformatique, mais il ne
+            constitue pas à lui seul une preuve de
+            contamination, d'identité taxonomique ou
+            de niveau d'expression génique.
+        </p>
+
+    </div>
+
+    <h3>Ressources complémentaires</h3>
+
+    <ul>
+
+        <li>
+            Matthew Sanchez (2026).
+            Contenu en GC : effets sur la stabilité
+            de l'ADN et l'expression génique.
+            Biology Insights, 13 octobre 2026.
+        </li>
+
+        <li>
+            <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/"
+               target="_blank" rel="noopener noreferrer">
+                FastQC — Documentation officielle
+            </a>
+        </li>
+
+        <li>
+            <a href="https://blobtoolkit.genomehubs.org/"
+               target="_blank" rel="noopener noreferrer">
+                BlobToolKit — Évaluation des assemblages
+                génomiques
+            </a>
+        </li>
+
+    </ul>
+
+</details>
+    </div>
+
+    <h2>9. Évaluez vos connaissances</h2>
+
+    <form class="quiz" id="quiz-chapitre1">
+
+        <h3>Quiz — Les fondamentaux de la génomique</h3>
+
+        <div class="question">
+
+            <p><strong>1. Un génome contient-il uniquement des gènes ?</strong></p>
+
+            <label>
+                <input type="radio" name="q1" value="a" required>
+                Oui
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="b">
+                Non
+            </label>
+
+        </div>
+
+        <div class="question">
+
+            <p><strong>2. Quel est le reverse complement de ATGC ?</strong></p>
+
+            <label>
+                <input type="radio" name="q2" value="a" required>
+                TACG
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="b">
+                GCAT
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="c">
+                CGTA
+            </label>
+
+        </div>
+
+        <div class="question">
+
+            <p>
+                <strong>
+                    3. Une séquence de 100 bases A, T, G et C
+                    contient 30 G et 20 C.
+                    Quel est son pourcentage de GC ?
+                </strong>
+            </p>
+
+            <label>
+                <input type="radio" name="q3" value="a" required>
+                30 %
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="b">
+                20 %
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="c">
+                50 %
+            </label>
+
+        </div>
+
+        <div class="question">
+
+            <p>
+                <strong>
+                    4. Un génome plus grand signifie-t-il
+                    nécessairement un organisme plus complexe ?
+                </strong>
+            </p>
+
+            <label>
+                <input type="radio" name="q4" value="a" required>
+                Oui
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="b">
+                Non
+            </label>
+
+        </div>
+
+        <button type="submit">Corriger mes réponses</button>
+
+        <button type="reset">Recommencer</button>
+
+        <div id="resultat-quiz1"
+             class="resultats"
+             aria-live="polite">
+        </div>
+
+    </form>
+
+    <h2>10. L'essentiel à retenir</h2>
+
+    <ul>
+        <li>L'ADN est constitué de nucléotides.</li>
+        <li>Les bases A et T, ainsi que G et C, sont complémentaires.</li>
+        <li>Les deux brins d'ADN sont antiparallèles.</li>
+        <li>Un génome ne contient pas uniquement des gènes.</li>
+        <li>La taille du génome ne détermine pas directement la complexité biologique.</li>
+        <li>La bioinformatique permet d'exploiter les données biologiques.</li>
+        <li>Le contexte expérimental est indispensable à l'interprétation.</li>
+    </ul>
+
+    <h2>11. Ressources scientifiques complémentaires</h2>
+
+    <ul>
+        <li>
+            <a href="https://www.genome.gov/genetics-glossary"
+               target="_blank" rel="noopener noreferrer">
+                NHGRI — Glossaire de génétique et de génomique
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.ncbi.nlm.nih.gov/books/"
+               target="_blank" rel="noopener noreferrer">
+                NCBI Bookshelf
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.ebi.ac.uk/training/"
+               target="_blank" rel="noopener noreferrer">
+                EMBL-EBI Training
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.ensembl.org/"
+               target="_blank" rel="noopener noreferrer">
+                Ensembl — Exploration des génomes
+            </a>
+        </li>
+    </ul>
+
+    <div class="navigation-chapitres">
+
+        <a href="formation.html" class="bouton-cours">
+            ← Programme
+        </a>
+
+        <a href="chapitre2.html" class="bouton-cours">
+            Chapitre 2 — Technologies de séquençage →
+        </a>
+
+    </div>
+
+</main>
+
+<footer class="cours-footer">
+
+    <h3>OMICScode</h3>
+
+    <p>Comprendre le vivant, maîtriser les données.</p>
+
+    <p>Formation conçue par Dorese Sinde.</p>
+
+    <p>© 2026 OMICScode — Tous droits réservés.</p>
+
+</footer>
+
+</body>
+</html>
+

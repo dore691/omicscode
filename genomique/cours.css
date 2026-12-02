@@ -1,0 +1,708 @@
+
+/* =========================================
+   OMICSCODE - ESPACE DE FORMATION
+   ========================================= */
+
+:root {
+    --bleu: #123b59;
+    --turquoise: #00a6b2;
+    --fond: #ffffff;
+    --gris: #f4f8fb;
+    --texte: #243746;
+    --vert: #16835d;
+    --bordure: #dce7ed;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.8;
+}
+
+/* EN-TÊTE */
+
+.cours-header {
+    background: white;
+    border-bottom: 1px solid var(--bordure);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.cours-nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.cours-logo img {
+    width: 130px;
+    height: auto;
+    display: block;
+}
+
+.retour {
+    color: var(--bleu);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.retour:hover {
+    color: var(--turquoise);
+}
+
+/* BANNIÈRE DE FORMATION */
+
+.cours-hero {
+    background: linear-gradient(
+        135deg, #123b59, #086b79
+    );
+    color: white;
+    padding: 85px 8%;
+}
+
+.surtitre {
+    color: var(--turquoise);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.cours-hero .surtitre {
+    color: #a4f3ef;
+}
+
+.cours-hero h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.cours-hero h2 {
+    color: #c3f5f2;
+    font-size: 24px;
+}
+
+.cours-hero p {
+    max-width: 800px;
+}
+
+.cours-infos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.cours-infos span {
+    background: rgba(255, 255, 255, 0.13);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+/* PRÉSENTATION */
+
+.presentation-formation,
+.programme,
+.approche {
+    padding: 65px 8%;
+}
+
+.presentation-formation h2,
+.programme h2,
+.approche h2 {
+    color: var(--bleu);
+    font-size: 30px;
+}
+
+.presentation-formation p {
+    max-width: 900px;
+}
+
+.presentation-formation li {
+    margin-bottom: 8px;
+}
+
+blockquote {
+    border-left: 5px solid var(--turquoise);
+    background: #eaf8f9;
+    color: var(--bleu);
+    padding: 20px 25px;
+    margin: 30px 0;
+    font-size: 20px;
+    font-style: italic;
+}
+
+/* PROGRAMME DE FORMATION */
+
+.programme {
+    background: var(--gris);
+}
+
+.chapitres-grille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.chapitre-carte {
+    background: white;
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 20px rgba(18, 59, 89, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.chapitre-carte:not(.preparation):hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(18, 59, 89, 0.12);
+}
+
+.chapitre-numero {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    color: #007f89;
+}
+
+.chapitre-icone {
+    font-size: 42px;
+    margin-top: 15px;
+}
+
+.chapitre-carte h3 {
+    color: var(--bleu);
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+.chapitre-carte p {
+    font-size: 15px;
+    flex-grow: 1;
+}
+
+.disponible {
+    color: var(--vert);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.en-preparation {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.preparation {
+    background: #f9fbfc;
+}
+
+.bouton-cours {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    background: var(--bleu);
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.bouton-cours:hover {
+    background: #007f89;
+}
+
+/* APPROCHE PÉDAGOGIQUE */
+
+.approche-grille {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.approche-grille article {
+    background: var(--gris);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.approche-grille h3 {
+    color: var(--bleu);
+}
+
+/* PAGES DES CHAPITRES */
+
+.contenu-cours {
+    max-width: 1000px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+.contenu-cours h1 {
+    color: var(--bleu);
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.3;
+}
+
+.contenu-cours h2 {
+    color: var(--bleu);
+    border-bottom: 2px solid var(--bordure);
+    padding-bottom: 10px;
+    margin-top: 45px;
+}
+
+.contenu-cours h3 {
+    color: #007f89;
+}
+
+.objectifs {
+    background: #eaf8f9;
+    border-left: 5px solid var(--turquoise);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 25px 0;
+}
+
+.a-retenir {
+    background: #fff8e6;
+    border-left: 5px solid #e6ac36;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 25px 0;
+}
+
+figure {
+    margin: 30px 0;
+    text-align: center;
+}
+
+figure img,
+figure svg {
+    max-width: 100%;
+    height: auto;
+}
+
+figcaption {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* TABLEAUX SCIENTIFIQUES */
+
+.tableau-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+}
+
+th {
+    background: var(--bleu);
+    color: white;
+    text-align: left;
+}
+
+th, td {
+    border: 1px solid var(--bordure);
+    padding: 12px 15px;
+}
+
+tr:nth-child(even) {
+    background: var(--gris);
+}
+
+/* COMMANDES LINUX ET CODE */
+
+pre {
+    background: #152b3c;
+    color: #e2f5ef;
+    padding: 22px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+code {
+    font-family: Consolas, monospace;
+}
+
+/* LABORATOIRES INTERACTIFS */
+
+.lab {
+    background: #f0fafb;
+    border: 1px solid #b5dfe3;
+    border-radius: 16px;
+    padding: 30px;
+    margin: 35px 0;
+}
+
+.lab h3 {
+    color: var(--bleu);
+}
+
+.lab label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.lab textarea,
+.lab input:not([type="radio"]):not([type="checkbox"]),
+.lab select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b8cbd5;
+    border-radius: 8px;
+    font-size: 16px;
+    margin: 8px 0 15px;
+}
+
+.lab textarea {
+    min-height: 120px;
+    font-family: Consolas, monospace;
+    resize: vertical;
+}
+
+.lab button,
+.quiz button {
+    background: var(--bleu);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 5px 5px 5px 0;
+}
+
+.lab button:hover,
+.quiz button:hover {
+    background: #007f89;
+}
+
+.resultats {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* QUIZ */
+
+.quiz {
+    background: var(--gris);
+    border: 1px solid var(--bordure);
+    padding: 25px;
+    border-radius: 15px;
+    margin: 35px 0;
+}
+
+.question {
+    margin-bottom: 25px;
+}
+
+.question label {
+    display: block;
+    padding: 10px;
+    margin: 6px 0;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* NAVIGATION ENTRE CHAPITRES */
+
+.navigation-chapitres {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 50px;
+}
+
+/* PIED DE PAGE */
+
+.cours-footer {
+    background: var(--bleu);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.cours-footer h3 {
+    font-size: 25px;
+}
+
+/* ACCESSIBILITÉ */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #007f89;
+    outline-offset: 4px;
+}
+
+/* ADAPTATION AUX TABLETTES ET TÉLÉPHONES */
+
+@media (max-width: 950px) {
+    .chapitres-grille,
+    .approche-grille {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .chapitres-grille,
+    .approche-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .cours-nav {
+        padding: 12px 15px;
+    }
+
+    .cours-logo img {
+        width: 100px;
+    }
+
+    .retour {
+        font-size: 12px;
+    }
+
+    .cours-hero,
+    .presentation-formation,
+    .programme,
+    .approche {
+        padding: 40px 6%;
+    }
+
+    .lab,
+    .quiz {
+        padding: 18px;
+    }
+
+    .cours-hero h2 {
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   RÉSULTATS DU LABORATOIRE ADN
+   ========================================= */
+
+.statistiques-adn {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.stat-adn {
+    background: #f4f8fb;
+    border: 1px solid #dce7ed;
+    border-radius: 12px;
+    padding: 18px 10px;
+    text-align: center;
+}
+
+.stat-adn span {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.stat-adn strong {
+    display: block;
+    font-size: 26px;
+    color: #123b59;
+    margin: 8px 0;
+}
+
+.stat-adn small {
+    color: #64748b;
+}
+
+.ligne-base {
+    display: grid;
+    grid-template-columns: 25px 1fr 120px;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.barre-fond {
+    background: #e5edf2;
+    height: 18px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.barre-base {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.4s;
+}
+
+.ligne-base span {
+    font-size: 13px;
+    text-align: right;
+}
+
+.sequence-resultat {
+    background: #152b3c;
+    color: #b7f4df;
+    font-family: Consolas, monospace;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+    letter-spacing: 1px;
+}
+
+.note-scientifique {
+    color: #64748b;
+    font-size: 13px;
+    font-style: italic;
+}
+
+
+/* =========================================
+   CORRECTION DES QUIZ
+   ========================================= */
+
+.score-quiz {
+    text-align: center;
+    padding: 25px;
+    background: #eaf8f9;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.score-quiz strong {
+    font-size: 48px;
+    color: #123b59;
+}
+
+.correction-question {
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+.correction-question.correct {
+    background: #edf9f2;
+    border-left: 4px solid #16835d;
+}
+
+.correction-question.incorrect {
+    background: #fff1f1;
+    border-left: 4px solid #dc2626;
+}
+
+.correction-question p {
+    margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+
+    .statistiques-adn {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ligne-base {
+        grid-template-columns: 20px 1fr 95px;
+        gap: 8px;
+    }
+
+    .stat-adn strong {
+        font-size: 21px;
+    }
+
+}
+
+/* =========================================
+   WORKFLOWS BIOINFORMATIQUES
+========================================= */
+
+.workflow-formats {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #f4f8fb;
+    border: 1px solid #dce7ed;
+    border-radius: 15px;
+}
+
+.workflow-etape {
+    background: #123b59;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.workflow-etape strong {
+    display: block;
+    font-size: 17px;
+}
+
+.workflow-etape span {
+    display: block;
+    color: #a4f3ef;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.workflow-fleche {
+    text-align: center;
+    font-size: 30px;
+    color: #007f89;
+    line-height: 1.5;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+
+    .workflow-formats {
+        padding: 15px;
+    }
+
+    .workflow-etape {
+        padding: 15px;
+    }
+
+    .workflow-etape strong {
+        font-size: 14px;
+    }
+
+}

@@ -1,0 +1,1597 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chapitre 2 - Technologies de séquençage | OMICScode</title>
+
+    <link rel="stylesheet" href="cours.css">
+    <script src="cours.js" defer></script>
+</head>
+
+<body>
+
+<header class="cours-header">
+    <nav class="cours-nav">
+
+        <a href="../index.html" class="cours-logo">
+            <img src="../images/logo.png" alt="Logo OMICScode">
+        </a>
+
+        <a href="formation.html" class="retour">
+            ← Programme de la formation
+        </a>
+
+    </nav>
+</header>
+
+<main class="contenu-cours">
+
+    <span class="surtitre">
+        GÉNOMIQUE &amp; NGS — CHAPITRE 02
+    </span>
+
+    <h1>Comprendre les technologies de séquençage</h1>
+
+    <p>
+        Le séquençage constitue le point de départ de
+        nombreuses analyses bioinformatiques. Cependant,
+        toutes les technologies ne produisent pas les
+        mêmes types de données et ne répondent pas
+        aux mêmes problématiques biologiques.
+    </p>
+
+    <p>
+        Comprendre la manière dont les données sont
+        produites permet de choisir les méthodes
+        d'analyse appropriées, d'anticiper les biais
+        expérimentaux et d'interpréter correctement
+        les résultats.
+    </p>
+
+    <div class="objectifs">
+
+        <h3>Objectifs pédagogiques</h3>
+
+        <ul>
+            <li>Comprendre le principe du séquençage.</li>
+            <li>Distinguer les principales technologies.</li>
+            <li>Comprendre les notions de short reads et long reads.</li>
+            <li>Distinguer single-end et paired-end.</li>
+            <li>Calculer la profondeur théorique de séquençage.</li>
+            <li>Distinguer profondeur et couverture du génome.</li>
+            <li>Choisir une technologie adaptée à un projet scientifique.</li>
+        </ul>
+
+    </div>
+
+    <h2>1. Qu'est-ce que le séquençage ?</h2>
+
+    <p>
+        Le séquençage consiste à déterminer l'ordre
+        des nucléotides présents dans une molécule
+        d'acide nucléique.
+    </p>
+
+    <p>
+        Un séquenceur ne lit pas directement les lettres
+        A, T, G et C comme un ordinateur lirait un texte.
+        Selon la technologie utilisée, il mesure
+        des signaux physiques ou chimiques qui sont
+        ensuite convertis en séquences nucléotidiques.
+    </p>
+
+    <figure>
+
+        <svg viewBox="0 0 720 210"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Conversion d'un signal de séquençage en séquence">
+
+            <rect width="720" height="210"
+                  rx="15" fill="#f4f8fb"/>
+
+            <rect x="20" y="45" width="190" height="115"
+                  rx="12" fill="#123b59"/>
+
+            <rect x="265" y="45" width="190" height="115"
+                  rx="12" fill="#007f89"/>
+
+            <rect x="510" y="45" width="190" height="115"
+                  rx="12" fill="#123b59"/>
+
+            <g fill="white" text-anchor="middle" font-size="17">
+
+                <text x="115" y="75">Signal mesuré</text>
+
+                <text x="360" y="90">Basecalling</text>
+                <text x="360" y="120">Signal → bases</text>
+
+                <text x="605" y="85">Séquence</text>
+                <text x="605" y="120">ATGCGTAC</text>
+
+            </g>
+
+            <polyline
+                points="40,130 60,100 80,135 100,90 120,125 140,100 160,135 190,110"
+                fill="none" stroke="#a4f3ef" stroke-width="3"/>
+
+            <g fill="#007f89" font-size="32">
+                <text x="220" y="112">→</text>
+                <text x="465" y="112">→</text>
+            </g>
+
+        </svg>
+
+        <figcaption>
+            Figure 4 — Principe général de conversion
+            d'un signal expérimental en séquence numérique.
+            Schéma pédagogique simplifié.
+        </figcaption>
+
+    </figure>
+
+    <h3>1.1. Le basecalling</h3>
+
+    <p>
+        Le basecalling est le processus informatique
+        qui permet d'inférer l'identité des nucléotides
+        à partir des signaux enregistrés par le séquenceur.
+    </p>
+
+    <p>
+        Selon la technologie, ces signaux peuvent
+        correspondre à des émissions fluorescentes
+        ou à des variations de courant électrique.
+    </p>
+
+    <p>
+        Le processus produit généralement une séquence
+        accompagnée d'informations sur la confiance
+        associée aux bases identifiées.
+    </p>
+
+    <h3>1.2. Qu'est-ce qu'un read ?</h3>
+
+    <p>
+        Un read, ou lecture de séquençage, est une
+        séquence nucléotidique obtenue à partir
+        d'une molécule ou d'un fragment séquencé.
+    </p>
+
+    <p>
+        Un projet peut produire des milliers, des millions
+        ou des milliards de reads selon la technologie,
+        l'organisme étudié et les objectifs scientifiques.
+    </p>
+
+    <h2>2. L'évolution des technologies de séquençage</h2>
+
+    <div class="tableau-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Génération</th>
+                    <th>Technologie</th>
+                    <th>Principe général</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Première génération</td>
+                    <td>Sanger</td>
+                    <td>Terminaison de chaîne</td>
+                </tr>
+
+                <tr>
+                    <td>Deuxième génération</td>
+                    <td>Illumina, notamment</td>
+                    <td>Séquençage massif en parallèle</td>
+                </tr>
+
+                <tr>
+                    <td>Troisième génération</td>
+                    <td>PacBio, Oxford Nanopore</td>
+                    <td>Séquençage de molécules individuelles</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p>
+        Cette classification est une convention
+        pédagogique courante. Les technologies évoluent
+        continuellement et leurs caractéristiques
+        dépendent des instruments et des protocoles.
+    </p>
+
+    <h2>3. Le séquençage Sanger</h2>
+
+    <p>
+        Développée en 1977, la méthode Sanger repose
+        sur l'interruption de la synthèse de l'ADN
+        par des didésoxynucléotides, appelés ddNTP.
+    </p>
+
+    <p>
+        Contrairement aux nucléotides classiques,
+        les ddNTP ne possèdent pas de groupement
+        hydroxyle en position 3′ permettant
+        la poursuite de l'élongation.
+    </p>
+
+    <p>
+        Leur incorporation provoque donc l'arrêt
+        de la synthèse du nouveau brin.
+    </p>
+
+    <h3>3.1. Les principales étapes</h3>
+
+    <ol>
+        <li>Préparation de l'ADN matrice et d'une amorce.</li>
+        <li>Synthèse de fragments de différentes longueurs.</li>
+        <li>Terminaison par incorporation de ddNTP fluorescents.</li>
+        <li>Séparation des fragments par électrophorèse capillaire.</li>
+        <li>Détection de la fluorescence.</li>
+        <li>Reconstitution de la séquence.</li>
+    </ol>
+
+    <h3>3.2. Le chromatogramme</h3>
+
+    <figure>
+
+        <svg viewBox="0 0 700 230"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Exemple fictif de chromatogramme Sanger">
+
+            <rect width="700" height="230"
+                  rx="12" fill="#f4f8fb"/>
+
+            <line x1="30" y1="180" x2="670" y2="180"
+                  stroke="#64748b"/>
+
+            <g fill="none" stroke-width="3">
+
+                <path d="M30 180 Q60 180 75 55 Q90 180 120 180"
+                      stroke="#16835d"/>
+
+                <path d="M110 180 Q140 180 155 45 Q170 180 200 180"
+                      stroke="#d97706"/>
+
+                <path d="M190 180 Q220 180 235 65 Q250 180 280 180"
+                      stroke="#2563eb"/>
+
+                <path d="M270 180 Q300 180 315 40 Q330 180 360 180"
+                      stroke="#9333a8"/>
+
+                <path d="M350 180 Q380 180 395 60 Q410 180 440 180"
+                      stroke="#2563eb"/>
+
+                <path d="M430 180 Q460 180 475 50 Q490 180 520 180"
+                      stroke="#d97706"/>
+
+                <path d="M510 180 Q540 180 555 70 Q570 180 600 180"
+                      stroke="#16835d"/>
+
+                <path d="M590 180 Q620 180 635 55 Q650 180 670 180"
+                      stroke="#9333a8"/>
+
+            </g>
+
+            <g font-size="20" font-weight="bold"
+               text-anchor="middle">
+
+                <text x="75" y="30" fill="#16835d">A</text>
+                <text x="155" y="30" fill="#d97706">T</text>
+                <text x="235" y="30" fill="#2563eb">G</text>
+                <text x="315" y="30" fill="#9333a8">C</text>
+                <text x="395" y="30" fill="#2563eb">G</text>
+                <text x="475" y="30" fill="#d97706">T</text>
+                <text x="555" y="30" fill="#16835d">A</text>
+                <text x="635" y="30" fill="#9333a8">C</text>
+
+            </g>
+
+            <text x="350" y="210" text-anchor="middle"
+                  font-size="15" fill="#123b59">
+                Séquence obtenue : ATGCGTAC
+            </text>
+
+        </svg>
+
+        <figcaption>
+            Figure 5 — Chromatogramme Sanger fictif.
+            Chaque pic représente un signal associé
+            à une base. Les couleurs sont illustratives.
+        </figcaption>
+
+    </figure>
+
+    <h3>3.3. Applications et limites</h3>
+
+    <p>
+        Le séquençage Sanger reste notamment utilisé
+        pour vérifier des produits PCR, confirmer
+        certaines mutations et contrôler des constructions
+        moléculaires.
+    </p>
+
+    <p>
+        Il produit généralement des lectures de plusieurs
+        centaines de nucléotides, mais son débit est
+        limité par rapport aux technologies de
+        séquençage massif.
+    </p>
+
+    <h2>4. Le séquençage Illumina</h2>
+
+    <p>
+        Illumina utilise principalement une technologie
+        appelée Sequencing by Synthesis (SBS),
+        ou séquençage par synthèse.
+    </p>
+
+    <p>
+        Cette technologie permet de séquencer
+        simultanément un très grand nombre de fragments
+        d'ADN.
+    </p>
+
+    <h3>4.1. Préparation de la bibliothèque</h3>
+
+    <p>
+        Selon le protocole, l'ADN est fragmenté
+        ou une région ciblée est amplifiée par PCR.
+        Des adaptateurs sont ensuite associés
+        aux fragments à séquencer.
+    </p>
+
+    <p>
+        Les adaptateurs permettent notamment la fixation
+        des fragments sur la flow cell et fournissent
+        les séquences nécessaires à l'amorçage.
+    </p>
+
+    <p>
+        Des index moléculaires peuvent également
+        être utilisés pour distinguer plusieurs
+        échantillons séquencés ensemble.
+    </p>
+
+    <h3>4.2. Formation des clusters</h3>
+
+    <p>
+        Les fragments fixés sur la flow cell sont
+        amplifiés localement afin de produire
+        des groupes de copies appelés clusters.
+    </p>
+
+    <p>
+        Cette amplification permet d'obtenir
+        un signal fluorescent suffisamment intense
+        pour être détecté par le système optique.
+    </p>
+
+    <h3>4.3. Séquençage par synthèse</h3>
+
+    <p>
+        Au cours des cycles de séquençage,
+        des nucléotides marqués par fluorescence
+        et comportant un terminateur réversible
+        sont incorporés dans les brins en cours
+        de synthèse.
+    </p>
+
+    <p>
+        Le signal est enregistré, puis le blocage
+        est levé afin de permettre le cycle suivant.
+        Le logiciel de basecalling convertit
+        les signaux en bases nucléotidiques.
+    </p>
+
+    <figure>
+
+        <svg viewBox="0 0 560 490"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Étapes simplifiées du séquençage Illumina">
+
+            <rect width="560" height="490"
+                  rx="15" fill="#f4f8fb"/>
+
+            <g fill="#123b59">
+
+                <rect x="65" y="20" width="430" height="65" rx="10"/>
+                <rect x="65" y="115" width="430" height="65" rx="10"/>
+                <rect x="65" y="210" width="430" height="65" rx="10"/>
+                <rect x="65" y="305" width="430" height="65" rx="10"/>
+                <rect x="65" y="400" width="430" height="65" rx="10"/>
+
+            </g>
+
+            <g fill="white" font-size="18" text-anchor="middle">
+
+                <text x="280" y="59">Préparation de la bibliothèque</text>
+                <text x="280" y="154">Fixation sur la flow cell</text>
+                <text x="280" y="249">Amplification des clusters</text>
+                <text x="280" y="344">Synthèse et détection du signal</text>
+                <text x="280" y="439">Basecalling et fichiers de reads</text>
+
+            </g>
+
+            <g fill="#007f89" font-size="26" text-anchor="middle">
+
+                <text x="280" y="110">↓</text>
+                <text x="280" y="205">↓</text>
+                <text x="280" y="300">↓</text>
+                <text x="280" y="395">↓</text>
+
+            </g>
+
+        </svg>
+
+        <figcaption>
+            Figure 6 — Les principales étapes
+            du séquençage Illumina.
+        </figcaption>
+
+    </figure>
+
+    <h3>4.4. Multiplexage et démultiplexage</h3>
+
+    <p>
+        Le multiplexage consiste à regrouper plusieurs
+        échantillons dans une même expérience de
+        séquençage en leur associant des index.
+    </p>
+
+    <p>
+        Après le séquençage, le démultiplexage permet
+        d'attribuer les reads aux échantillons
+        correspondants à partir de ces index.
+    </p>
+
+    <div class="a-retenir">
+
+        <strong>Application bioinformatique</strong>
+
+        <p>
+            Une erreur dans l'attribution des index
+            peut conduire à une mauvaise assignation
+            de certaines lectures. Il est donc important
+            de connaître le plan de multiplexage
+            et les paramètres de démultiplexage.
+        </p>
+
+    </div>
+
+    <h2>5. Single-end et paired-end</h2>
+
+    <h3>5.1. Single-end</h3>
+
+    <p>
+        En single-end, un fragment est séquencé
+        à partir d'une seule de ses extrémités.
+        Une lecture est obtenue par fragment séquencé.
+    </p>
+
+    <h3>5.2. Paired-end</h3>
+
+    <p>
+        En paired-end, le séquençage est réalisé
+        à partir des deux extrémités du fragment.
+        Deux lectures associées sont obtenues :
+        Read 1 (R1) et Read 2 (R2).
+    </p>
+
+    <figure>
+
+        <svg viewBox="0 0 700 300"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Comparaison single-end et paired-end">
+
+            <defs>
+                <marker id="fleche-read"
+                        markerWidth="8" markerHeight="8"
+                        refX="7" refY="4" orient="auto">
+                    <path d="M0 0 L8 4 L0 8 Z" fill="#007f89"/>
+                </marker>
+            </defs>
+
+            <rect width="700" height="300"
+                  rx="15" fill="#f4f8fb"/>
+
+            <g fill="#123b59" font-size="20" font-weight="bold">
+
+                <text x="45" y="40">Single-end</text>
+                <text x="45" y="165">Paired-end</text>
+
+            </g>
+
+            <rect x="60" y="65" width="580" height="18"
+                  rx="5" fill="#a8bdca"/>
+
+            <rect x="60" y="190" width="580" height="18"
+                  rx="5" fill="#a8bdca"/>
+
+            <g stroke="#007f89" stroke-width="7"
+               marker-end="url(#fleche-read)">
+
+                <line x1="60" y1="105" x2="275" y2="105"/>
+                <line x1="60" y1="230" x2="275" y2="230"/>
+                <line x1="640" y1="230" x2="425" y2="230"/>
+
+            </g>
+
+            <g fill="#123b59" font-size="17" text-anchor="middle">
+
+                <text x="165" y="135">Read 1</text>
+                <text x="165" y="260">Read 1</text>
+                <text x="535" y="260">Read 2</text>
+
+            </g>
+
+        </svg>
+
+        <figcaption>
+            Figure 7 — En paired-end, les lectures
+            proviennent des deux extrémités du même
+            fragment et sont orientées en sens opposés.
+        </figcaption>
+
+    </figure>
+
+    <p>
+        Pour un séquençage Illumina paired-end 2 × 250,
+        chaque paire contient normalement deux lectures
+        de 250 nucléotides avant filtrage.
+    </p>
+
+    <p>
+        Cela ne signifie pas nécessairement que l'on
+        obtient une séquence continue de 500 nucléotides.
+        Les deux lectures peuvent se chevaucher
+        ou être séparées par une région non lue.
+    </p>
+
+    <h2>6. OMICScode Lab 02</h2>
+
+    <div class="lab">
+
+        <span class="surtitre">LABORATOIRE INTERACTIF</span>
+
+        <h3>Simulateur de séquençage paired-end</h3>
+
+        <p>
+            Modifiez la longueur du fragment et celle
+            des reads pour comprendre le chevauchement
+            des lectures.
+        </p>
+
+        <label for="taille-fragment">
+            Longueur du fragment biologique (pb)
+        </label>
+
+        <input type="number" id="taille-fragment"
+               value="400" min="1" max="1000000">
+
+        <label for="taille-read">
+            Longueur de chaque read (nt)
+        </label>
+
+        <input type="number" id="taille-read"
+               value="250" min="1" max="1000000">
+
+        <button type="button" id="calculer-overlap">
+            Simuler le séquençage
+        </button>
+
+        <div class="resultats" id="resultat-overlap"
+             aria-live="polite">
+            Lancez la simulation.
+        </div>
+
+        <p class="note-scientifique">
+            Ce modèle simplifié suppose deux lectures
+            de même longueur, sans adaptateurs résiduels
+            ni insertions ou délétions.
+        </p>
+
+        <h3>Mission scientifique</h3>
+
+        <ol>
+            <li>Simulez un fragment de 400 pb avec des reads de 250 nt.</li>
+            <li>Augmentez la taille du fragment à 500 pb.</li>
+            <li>Augmentez-la ensuite à 600 pb.</li>
+            <li>Comparez les trois résultats.</li>
+        </ol>
+
+    </div>
+
+    <h3>6.1. Application au métabarcoding et à DADA2</h3>
+
+    <p>
+        Dans une analyse de métabarcoding, la fusion
+        des reads forward et reverse nécessite
+        généralement un chevauchement suffisant.
+    </p>
+
+    <p>
+        Prenons un amplicon fictif de 420 pb,
+        séquencé en paired-end 2 × 250.
+    </p>
+
+    <pre><code>Chevauchement théorique :
+
+250 + 250 - 420 = 80 pb
+
+Après troncature des reads :
+
+Forward = 240 nt
+Reverse = 200 nt
+
+Chevauchement restant :
+
+240 + 200 - 420 = 20 pb</code></pre>
+
+    <p>
+        Dans DADA2, la fonction mergePairs utilise
+        par défaut un chevauchement minimal de 12 bases
+        et n'autorise aucun mismatch dans la région
+        de chevauchement.
+    </p>
+
+    <p>
+        Une troncature trop importante peut donc
+        empêcher la fusion des reads, même lorsque
+        leur qualité individuelle est satisfaisante.
+    </p>
+
+    <div class="a-retenir">
+
+        <strong>Comprendre avant de filtrer</strong>
+
+        <p>
+            Le choix des paramètres de troncature
+            doit tenir compte à la fois de la qualité
+            des reads, de la longueur des amplicons
+            et du chevauchement nécessaire.
+        </p>
+
+    </div>
+
+    <h2>7. Le séquençage PacBio</h2>
+
+    <p>
+        PacBio utilise la technologie SMRT :
+        Single Molecule Real-Time sequencing.
+    </p>
+
+    <p>
+        Elle repose sur l'observation de l'activité
+        d'une ADN polymérase qui incorpore
+        des nucléotides marqués par fluorescence.
+    </p>
+
+    <h3>7.1. Les lectures HiFi</h3>
+
+    <p>
+        Les adaptateurs SMRTbell permettent de former
+        une matrice circulaire à partir d'un fragment
+        d'ADN double brin.
+    </p>
+
+    <p>
+        La polymérase peut parcourir plusieurs fois
+        cette matrice. Les observations successives
+        d'un même fragment permettent de construire
+        une séquence consensus.
+    </p>
+
+    <p>
+        Cette approche est appelée Circular Consensus
+        Sequencing (CCS). Elle permet notamment
+        de produire des lectures HiFi, combinant
+        une grande longueur et une haute précision.
+    </p>
+
+    <figure>
+
+        <svg viewBox="0 0 650 280"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Principe simplifié du consensus PacBio HiFi">
+
+            <rect width="650" height="280"
+                  rx="15" fill="#f4f8fb"/>
+
+            <rect x="30" y="75" width="180" height="90"
+                  rx="45" fill="none"
+                  stroke="#007f89" stroke-width="9"/>
+
+            <line x1="75" y1="75" x2="165" y2="75"
+                  stroke="#123b59" stroke-width="9"/>
+
+            <line x1="75" y1="165" x2="165" y2="165"
+                  stroke="#123b59" stroke-width="9"/>
+
+            <circle cx="165" cy="75" r="13" fill="#d97706"/>
+
+            <text x="120" y="205" font-size="16"
+                  text-anchor="middle" fill="#123b59">
+                Matrice SMRTbell
+            </text>
+
+            <text x="230" y="125" font-size="32"
+                  fill="#007f89">→</text>
+
+            <g font-family="monospace" font-size="22"
+               fill="#123b59">
+
+                <text x="285" y="55">ATGCGTAC</text>
+                <text x="285" y="90">ATGAGTAC</text>
+                <text x="285" y="125">ATGCGTAC</text>
+                <text x="285" y="160">ATGCGTAC</text>
+
+            </g>
+
+            <line x1="275" y1="180" x2="430" y2="180"
+                  stroke="#64748b"/>
+
+            <rect x="265" y="195" width="190" height="50"
+                  rx="10" fill="#123b59"/>
+
+            <text x="360" y="227" font-family="monospace"
+                  font-size="22" text-anchor="middle"
+                  fill="white">ATGCGTAC</text>
+
+            <text x="470" y="220" font-size="17"
+                  fill="#007f89">Consensus HiFi</text>
+
+        </svg>
+
+        <figcaption>
+            Figure 8 — Illustration fictive du principe
+            de consensus. Les algorithmes réels utilisent
+            des modèles plus élaborés qu'un simple vote
+            majoritaire.
+        </figcaption>
+
+    </figure>
+
+    <h3>7.2. Applications</h3>
+
+    <ul>
+        <li>Assemblage de novo de génomes.</li>
+        <li>Résolution de régions génomiques répétées.</li>
+        <li>Détection de variants structuraux.</li>
+        <li>Étude des haplotypes.</li>
+        <li>Analyse de transcrits complets avec Iso-Seq.</li>
+    </ul>
+
+    <h2>8. Le séquençage Oxford Nanopore</h2>
+
+    <p>
+        Oxford Nanopore Technologies utilise
+        des nanopores insérés dans une membrane.
+    </p>
+
+    <p>
+        Lorsqu'une molécule d'acide nucléique traverse
+        un nanopore, elle modifie le courant ionique
+        mesuré à travers celui-ci.
+    </p>
+
+    <p>
+        Le signal dépend notamment de plusieurs
+        nucléotides présents simultanément dans
+        la région sensible du pore.
+    </p>
+
+    <p>
+        Des algorithmes de basecalling permettent
+        ensuite de convertir ce signal électrique
+        en séquence nucléotidique.
+    </p>
+
+    <figure>
+
+        <svg viewBox="0 0 650 340"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Principe simplifié du séquençage Nanopore">
+
+            <rect width="650" height="340"
+                  rx="15" fill="#f4f8fb"/>
+
+            <rect x="20" y="130" width="105" height="55"
+                  fill="#a8bdca"/>
+
+            <rect x="205" y="130" width="105" height="55"
+                  fill="#a8bdca"/>
+
+            <path d="M125 110 H150 V150 H180 V110 H205
+                     V205 H180 V165 H150 V205 H125 Z"
+                  fill="#123b59"/>
+
+            <g font-size="19" font-weight="bold"
+               text-anchor="middle">
+
+                <text x="165" y="35" fill="#16835d">A</text>
+                <text x="165" y="60" fill="#2563eb">G</text>
+                <text x="165" y="85" fill="#9333a8">C</text>
+                <text x="165" y="110" fill="#d97706">T</text>
+                <text x="165" y="145" fill="#16835d">A</text>
+                <text x="165" y="180" fill="#2563eb">G</text>
+                <text x="165" y="220" fill="#9333a8">C</text>
+                <text x="165" y="245" fill="#d97706">T</text>
+
+            </g>
+
+            <text x="165" y="285" text-anchor="middle"
+                  font-size="18" fill="#123b59">
+                Passage dans le nanopore
+            </text>
+
+            <text x="315" y="165" font-size="32"
+                  fill="#007f89">→</text>
+
+            <polyline
+                points="365,105 390,105 390,145 420,145 420,85 450,85 450,130 480,130 480,95 510,95 510,155 540,155 540,110 570,110 570,135 620,135"
+                fill="none" stroke="#007f89" stroke-width="4"/>
+
+            <text x="490" y="65" text-anchor="middle"
+                  font-size="18" fill="#123b59">
+                Signal électrique
+            </text>
+
+            <text x="490" y="200" text-anchor="middle"
+                  font-size="26" fill="#007f89">↓</text>
+
+            <rect x="365" y="220" width="255" height="65"
+                  rx="10" fill="#123b59"/>
+
+            <text x="492" y="247" text-anchor="middle"
+                  font-size="16" fill="white">Basecalling</text>
+
+            <text x="492" y="270" text-anchor="middle"
+                  font-size="20" fill="white">AGCTAGCT</text>
+
+        </svg>
+
+        <figcaption>
+            Figure 9 — Principe du séquençage Nanopore.
+            Le signal représenté est fictif.
+        </figcaption>
+
+    </figure>
+
+    <h3>8.1. Du signal aux fichiers bioinformatiques</h3>
+
+    <p>
+        Les données brutes de signal peuvent être
+        enregistrées au format POD5. Des logiciels
+        comme Dorado réalisent le basecalling
+        afin de produire des données exploitables.
+    </p>
+
+    <pre><code>Signal électrique
+        ↓
+Fichiers POD5
+        ↓
+Basecalling (Dorado)
+        ↓
+Fichiers BAM ou FASTQ
+        ↓
+Contrôle qualité
+        ↓
+Analyses bioinformatiques</code></pre>
+
+    <h3>8.2. Applications</h3>
+
+    <ul>
+        <li>Assemblage de génomes complexes.</li>
+        <li>Détection de variants structuraux.</li>
+        <li>Séquençage de très longues molécules d'ADN.</li>
+        <li>Séquençage direct de l'ARN.</li>
+        <li>Détection de certaines modifications des bases.</li>
+        <li>Analyses de séquençage en temps réel.</li>
+    </ul>
+
+    <h2>9. Comparaison des technologies</h2>
+
+    <div class="tableau-scroll">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Caractéristique</th>
+                    <th>Illumina</th>
+                    <th>PacBio HiFi</th>
+                    <th>Nanopore</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Type de reads</td>
+                    <td>Courts</td>
+                    <td>Longs</td>
+                    <td>Longs à ultra-longs</td>
+                </tr>
+
+                <tr>
+                    <td>Longueur indicative</td>
+                    <td>50 à 300 nt</td>
+                    <td>10 à 25 kb</td>
+                    <td>Quelques kb à plus de 100 kb</td>
+                </tr>
+
+                <tr>
+                    <td>Signal</td>
+                    <td>Fluorescence</td>
+                    <td>Fluorescence</td>
+                    <td>Courant électrique</td>
+                </tr>
+
+                <tr>
+                    <td>Précision</td>
+                    <td>Généralement élevée</td>
+                    <td>Très élevée pour les reads HiFi</td>
+                    <td>Dépend du protocole et du basecalling</td>
+                </tr>
+
+                <tr>
+                    <td>Régions répétées</td>
+                    <td>Résolution parfois difficile</td>
+                    <td>Bonne capacité de résolution</td>
+                    <td>Bonne capacité de résolution</td>
+                </tr>
+
+                <tr>
+                    <td>Applications courantes</td>
+                    <td>Métabarcoding, RNA-seq, variants</td>
+                    <td>Assemblage, haplotypes, Iso-Seq</td>
+                    <td>Assemblage, variants structuraux, ARN direct</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="note-scientifique">
+        Les longueurs présentées sont des ordres
+        de grandeur indicatifs et non des limites
+        universelles. Elles varient selon les instruments,
+        les protocoles et la qualité des échantillons.
+    </p>
+
+    <h3>9.1. Pourquoi utiliser des reads longs ?</h3>
+
+    <p>
+        Lors d'un assemblage de novo, les régions
+        répétées peuvent rendre difficile
+        la reconstruction correcte du génome.
+    </p>
+
+    <p>
+        Lorsque les reads sont plus courts que
+        la région répétée, il peut être difficile
+        de déterminer à quelle copie de cette
+        région ils appartiennent.
+    </p>
+
+    <figure>
+
+        <svg viewBox="0 0 700 300"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Intérêt des lectures longues pour les régions répétées">
+
+            <rect width="700" height="300"
+                  rx="15" fill="#f4f8fb"/>
+
+            <rect x="40" y="60" width="150" height="35"
+                  fill="#2563eb"/>
+
+            <rect x="190" y="60" width="320" height="35"
+                  fill="#d97706"/>
+
+            <rect x="510" y="60" width="150" height="35"
+                  fill="#16835d"/>
+
+            <g fill="white" font-size="16"
+               text-anchor="middle">
+
+                <text x="115" y="83">Région unique</text>
+                <text x="350" y="83">Région répétée</text>
+                <text x="585" y="83">Région unique</text>
+
+            </g>
+
+            <text x="40" y="130" font-size="17"
+                  fill="#123b59">Reads courts</text>
+
+            <g stroke="#64748b" stroke-width="8"
+               stroke-linecap="round">
+
+                <line x1="65" y1="150" x2="155" y2="150"/>
+                <line x1="210" y1="150" x2="300" y2="150"/>
+                <line x1="340" y1="150" x2="430" y2="150"/>
+                <line x1="540" y1="150" x2="630" y2="150"/>
+
+                <line x1="140" y1="175" x2="230" y2="175"/>
+                <line x1="410" y1="175" x2="500" y2="175"/>
+
+            </g>
+
+            <text x="40" y="225" font-size="17"
+                  fill="#123b59">Read long</text>
+
+            <line x1="95" y1="250" x2="605" y2="250"
+                  stroke="#007f89" stroke-width="10"
+                  stroke-linecap="round"/>
+
+        </svg>
+
+        <figcaption>
+            Figure 10 — Une lecture longue traversant
+            une région répétée et ses régions uniques
+            adjacentes peut faciliter sa reconstruction.
+        </figcaption>
+
+    </figure>
+
+    <div class="a-retenir">
+
+        <strong>Application à l'assemblage génomique</strong>
+
+        <p>
+            La longueur des reads constitue un avantage
+            important pour l'assemblage des génomes
+            complexes. Toutefois, elle ne garantit pas
+            à elle seule un assemblage complet.
+            La couverture, la précision des reads,
+            la ploïdie et la structure du génome
+            doivent également être considérées.
+        </p>
+
+    </div>
+
+    <h2>10. La profondeur de séquençage</h2>
+
+    <p>
+        La profondeur moyenne théorique de séquençage
+        correspond au rapport entre la quantité totale
+        de bases séquencées et la taille du génome cible.
+    </p>
+
+    <pre><code>C = (N × L) / G
+
+C : profondeur moyenne théorique
+N : nombre total de reads
+L : longueur moyenne des reads
+G : taille du génome</code></pre>
+
+    <h3>10.1. Exemple : génome bactérien</h3>
+
+    <p>
+        Nous souhaitons séquencer un génome bactérien
+        de 4,6 Mb. Nous obtenons un million de paires
+        de reads Illumina de 150 nucléotides chacune.
+    </p>
+
+    <pre><code>Nombre de paires = 1 000 000
+
+Nombre total de reads = 2 000 000
+
+Nombre de bases séquencées :
+
+2 000 000 × 150 = 300 000 000
+
+Profondeur théorique :
+
+300 000 000 / 4 600 000
+
+C ≈ 65,22 ×</code></pre>
+
+    <p>
+        Cela correspond à une profondeur moyenne
+        théorique d'environ 65 fois la taille du génome.
+        Cela ne signifie pas que chaque position
+        est effectivement lue 65 fois.
+    </p>
+
+    <h2>11. OMICScode Lab 03</h2>
+
+    <div class="lab">
+
+        <span class="surtitre">LABORATOIRE INTERACTIF</span>
+
+        <h3>Calculateur de profondeur de séquençage</h3>
+
+        <label for="taille-genome">
+            Taille du génome (Mb)
+        </label>
+
+        <input type="number" id="taille-genome"
+               value="4.6" min="0.000001" step="any">
+
+        <label for="nombre-reads">
+            Nombre de reads ou de paires
+        </label>
+
+        <input type="number" id="nombre-reads"
+               value="1000000" min="1" step="1">
+
+        <label for="longueur-read">
+            Longueur moyenne d'un read (nt)
+        </label>
+
+        <input type="number" id="longueur-read"
+               value="150" min="1" step="any">
+
+        <label for="mode-sequencage">
+            Unité du nombre saisi
+        </label>
+
+        <select id="mode-sequencage">
+
+            <option value="1">Nombre total de reads</option>
+
+            <option value="2" selected>
+                Nombre de paires de reads
+            </option>
+
+        </select>
+
+        <button type="button" id="calculer-couverture">
+            Calculer la profondeur
+        </button>
+
+        <div class="resultats" id="resultat-couverture"
+             aria-live="polite">
+            Lancez le calcul.
+        </div>
+
+        <h3>Mission scientifique</h3>
+
+        <p>
+            Comparez la profondeur obtenue pour
+            un génome bactérien de 4,6 Mb,
+            un génome de levure de 12,1 Mb
+            et un génome humain de 3 100 Mb,
+            en conservant la même quantité
+            de données de séquençage.
+        </p>
+
+    </div>
+
+    <h2>12. Profondeur et couverture du génome</h2>
+
+    <p>
+        La profondeur de séquençage et la proportion
+        du génome couvert sont deux indicateurs
+        complémentaires.
+    </p>
+
+    <p>
+        La profondeur indique combien de lectures
+        couvrent une position ou, en moyenne,
+        un ensemble de positions.
+    </p>
+
+    <p>
+        La proportion du génome couvert indique
+        le pourcentage de positions couvertes
+        par au moins un read, ou par un seuil
+        minimal de profondeur défini.
+    </p>
+
+    <figure>
+
+        <svg viewBox="0 0 700 320"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Deux génomes avec la même profondeur moyenne mais une couverture différente">
+
+            <rect width="700" height="320"
+                  rx="15" fill="#f4f8fb"/>
+
+            <g fill="#123b59" font-size="17">
+
+                <text x="40" y="30">
+                    Cas A : profondeur 3×, couverture 100 %
+                </text>
+
+                <text x="40" y="175">
+                    Cas B : profondeur 3×, couverture 50 %
+                </text>
+
+            </g>
+
+            <g fill="#a8bdca">
+
+                <rect x="40" y="45" width="620" height="15"/>
+                <rect x="40" y="190" width="620" height="15"/>
+
+            </g>
+
+            <g fill="#007f89">
+
+                <rect x="40" y="70" width="620" height="10"/>
+                <rect x="40" y="90" width="620" height="10"/>
+                <rect x="40" y="110" width="620" height="10"/>
+
+            </g>
+
+            <g fill="#2563eb">
+
+                <rect x="40" y="215" width="310" height="8"/>
+                <rect x="40" y="229" width="310" height="8"/>
+                <rect x="40" y="243" width="310" height="8"/>
+                <rect x="40" y="257" width="310" height="8"/>
+                <rect x="40" y="271" width="310" height="8"/>
+                <rect x="40" y="285" width="310" height="8"/>
+
+            </g>
+
+            <text x="505" y="250" text-anchor="middle"
+                  fill="#b45309" font-size="17">
+                Région non couverte
+            </text>
+
+        </svg>
+
+        <figcaption>
+            Figure 11 — Deux situations fictives
+            présentant la même profondeur moyenne
+            sur l'ensemble du génome, mais des
+            proportions couvertes différentes.
+        </figcaption>
+
+    </figure>
+
+    <h3>12.1. Pourquoi cette distinction est-elle importante ?</h3>
+
+    <p>
+        Une profondeur moyenne élevée peut masquer
+        des régions faiblement couvertes ou totalement
+        absentes des données.
+    </p>
+
+    <p>
+        Cette hétérogénéité peut être liée à des biais
+        de préparation des bibliothèques, au contenu
+        en GC, aux difficultés d'alignement dans
+        les régions répétées ou à d'autres facteurs.
+    </p>
+
+    <p>
+        Pour évaluer correctement un projet,
+        il est donc nécessaire d'examiner
+        la distribution de la profondeur et
+        la proportion du génome couvert.
+    </p>
+
+    <h2>13. Choisir une technologie de séquençage</h2>
+
+    <p>
+        Il n'existe pas de technologie universellement
+        supérieure. Le choix dépend de la question
+        biologique, du budget, du nombre d'échantillons,
+        de la qualité de l'ADN et des ressources
+        informatiques disponibles.
+    </p>
+
+    <div class="tableau-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Projet scientifique</th>
+                    <th>Choix envisageable</th>
+                    <th>Justification</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Vérification d'un produit PCR</td>
+                    <td>Sanger</td>
+                    <td>Analyse ciblée d'un fragment.</td>
+                </tr>
+
+                <tr>
+                    <td>Métabarcoding 16S de nombreux échantillons</td>
+                    <td>Illumina</td>
+                    <td>Débit élevé et multiplexage.</td>
+                </tr>
+
+                <tr>
+                    <td>Assemblage d'un génome végétal complexe</td>
+                    <td>PacBio HiFi ou Nanopore</td>
+                    <td>Lectures longues facilitant la résolution des répétitions.</td>
+                </tr>
+
+                <tr>
+                    <td>Séquençage direct de l'ARN</td>
+                    <td>Oxford Nanopore</td>
+                    <td>Possibilité de séquencer directement des molécules d'ARN.</td>
+                </tr>
+
+                <tr>
+                    <td>Quantification de l'expression génique</td>
+                    <td>Illumina RNA-seq</td>
+                    <td>Production massive de lectures pour la quantification.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h2>14. Évaluez vos connaissances</h2>
+
+    <form class="quiz" id="quiz-chapitre2">
+
+        <h3>Quiz — Technologies de séquençage</h3>
+
+        <div class="question">
+
+            <p><strong>
+                1. Vous souhaitez étudier les communautés
+                bactériennes de 200 échantillons de sol
+                par métabarcoding 16S. Quel choix est
+                généralement adapté ?
+            </strong></p>
+
+            <label>
+                <input type="radio" name="q1" value="a" required>
+                Sanger
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="b">
+                Illumina
+            </label>
+
+            <label>
+                <input type="radio" name="q1" value="c">
+                Séquençage direct de l'ARN
+            </label>
+
+        </div>
+
+        <div class="question">
+
+            <p><strong>
+                2. Vous souhaitez assembler un génome
+                végétal riche en répétitions avec
+                des lectures longues et très précises.
+            </strong></p>
+
+            <label>
+                <input type="radio" name="q2" value="a" required>
+                PacBio HiFi
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="b">
+                Sanger
+            </label>
+
+            <label>
+                <input type="radio" name="q2" value="c">
+                Illumina single-end 50 nt
+            </label>
+
+        </div>
+
+        <div class="question">
+
+            <p><strong>
+                3. Quelle technologie permet
+                le séquençage direct de l'ARN ?
+            </strong></p>
+
+            <label>
+                <input type="radio" name="q3" value="a" required>
+                Sanger
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="b">
+                Illumina SBS classique
+            </label>
+
+            <label>
+                <input type="radio" name="q3" value="c">
+                Oxford Nanopore
+            </label>
+
+        </div>
+
+        <div class="question">
+
+            <p><strong>
+                4. Deux reads de 250 nt séquencent
+                un fragment de 400 pb. Quel est
+                leur chevauchement théorique ?
+            </strong></p>
+
+            <label>
+                <input type="radio" name="q4" value="a" required>
+                50 pb
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="b">
+                100 pb
+            </label>
+
+            <label>
+                <input type="radio" name="q4" value="c">
+                500 pb
+            </label>
+
+        </div>
+
+        <div class="question">
+
+            <p><strong>
+                5. Une profondeur moyenne de 100×
+                garantit-elle que tout le génome
+                est couvert ?
+            </strong></p>
+
+            <label>
+                <input type="radio" name="q5" value="a" required>
+                Oui
+            </label>
+
+            <label>
+                <input type="radio" name="q5" value="b">
+                Non
+            </label>
+
+        </div>
+
+        <button type="submit">Corriger mes réponses</button>
+
+        <button type="reset">Recommencer</button>
+
+        <div class="resultats" id="resultat-quiz2"
+             aria-live="polite"></div>
+
+    </form>
+
+    <h2>15. L'essentiel à retenir</h2>
+
+    <ul>
+        <li>Le séquençage transforme des signaux expérimentaux en données nucléotidiques.</li>
+        <li>Illumina produit principalement des lectures courtes à haut débit.</li>
+        <li>PacBio HiFi combine lectures longues et haute précision.</li>
+        <li>Nanopore exploite des variations de courant électrique.</li>
+        <li>Les reads paired-end proviennent des deux extrémités d'un fragment.</li>
+        <li>La profondeur moyenne ne garantit pas une couverture uniforme.</li>
+        <li>La technologie doit être choisie en fonction de la question scientifique.</li>
+    </ul>
+
+    <h2>16. Références et ressources scientifiques</h2>
+
+    <ul>
+
+        <li>
+            <a href="https://doi.org/10.1073/pnas.74.12.5463"
+               target="_blank" rel="noopener noreferrer">
+                Sanger et al. (1977).
+                DNA sequencing with chain-terminating inhibitors.
+            </a>
+        </li>
+
+        <li>
+            <a href="https://doi.org/10.1038/nature07517"
+               target="_blank" rel="noopener noreferrer">
+                Bentley et al. (2008).
+                Accurate whole human genome sequencing
+                using reversible terminator chemistry.
+            </a>
+        </li>
+
+        <li>
+            <a href="https://doi.org/10.1038/s41587-019-0217-9"
+               target="_blank" rel="noopener noreferrer">
+                Wenger et al. (2019).
+                Accurate circular consensus long-read
+                sequencing improves variant detection
+                and assembly of a human genome.
+            </a>
+        </li>
+
+        <li>
+            <a href="https://doi.org/10.1038/s41587-021-01108-x"
+               target="_blank" rel="noopener noreferrer">
+                Wang et al. (2021).
+                Nanopore sequencing technology,
+                bioinformatics and applications.
+            </a>
+        </li>
+
+        <li>
+            <a href="https://benjjneb.github.io/dada2/"
+               target="_blank" rel="noopener noreferrer">
+                DADA2 — Documentation officielle
+            </a>
+        </li>
+
+        <li>
+            <a href="https://github.com/nanoporetech/dorado"
+               target="_blank" rel="noopener noreferrer">
+                Dorado — Documentation du logiciel de basecalling
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.ebi.ac.uk/training/"
+               target="_blank" rel="noopener noreferrer">
+                EMBL-EBI Training
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="navigation-chapitres">
+
+        <a href="chapitre1.html" class="bouton-cours">
+            ← Chapitre 1
+        </a>
+
+        <a href="formation.html" class="bouton-cours">
+            Programme
+        </a>
+
+        <a href="chapitre3.html" class="bouton-cours">
+            Chapitre 3 — FASTA et FASTQ →
+        </a>
+
+    </div>
+
+</main>
+
+<footer class="cours-footer">
+
+    <h3>OMICScode</h3>
+
+    <p>Comprendre le vivant, maîtriser les données.</p>
+
+    <p>Formation conçue par Dorese Sinde.</p>
+
+    <p>© 2026 OMICScode — Tous droits réservés.</p>
+
+</footer>
+
+</body>
+</html>
+
